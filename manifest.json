@@ -1,0 +1,25 @@
+{
+  "name": "Forja DTR — Plataformas Web y Sistemas a Medida",
+  "short_name": "Forja DTR",
+  "description": "Desarrollo de catálogos, tiendas con pedidos PDF, invitaciones interactivas y sistemas a la medida.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111215",
+  "theme_color": "#F97316",
+  "icons": [
+    {
+      "src": "LOGO.PNG",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "LOGO.PNG",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
