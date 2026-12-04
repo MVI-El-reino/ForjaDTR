@@ -2,7 +2,7 @@ const CACHE_NAME = "forja-dtr-v1";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
-  "./LOGO.PNG",
+  "./logo.png",
   "./manifest.json"
 ];
 
