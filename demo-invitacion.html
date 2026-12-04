@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Camila & Sebastián | Invitación Digital Interactiva — Demo Forja DTR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Paleta Editorial Boda (Marca Demo) */
+      --bg-ivory: #FAF7F2;
+      --bg-white: #FFFFFF;
+      --bg-champagne: #F3EDE2;
+      --emerald-deep: #183629;
+      --emerald-soft: #264E3C;
+      --gold-accent: #B0873D;
+      --gold-light: #DFC896;
+      --ink-dark: #1E1D1B;
+      --ink-muted: #5C5852;
+      --border-soft: #E5DEC9;
+      --green-wa: #16A34A;
+
+      /* Paleta Agencia Forja DTR (Barra Superior) */
+      --dtr-carbon: #111215;
+      --dtr-orange: #F97316;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--ink-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, .serif-font {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    h3, h4, .ui-font {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ================= BARRA SUPERIOR FORJA DTR ================= */
+    .dtr-demo-bar {
+      background-color: var(--dtr-carbon);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+      border-bottom: 2px solid var(--dtr-orange);
+    }
+
+    .dtr-back-link {
+      color: #D4D4D8;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .dtr-back-link strong {
+      color: #FFFFFF;
+    }
+
+    .dtr-quote-btn {
+      background-color: var(--dtr-orange);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      font-size: 0.78rem;
+    }
+
+    /* ================= BOTÓN FLOTANTE DE MÚSICA ================= */
+    .music-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1100;
+      background-color: var(--emerald-deep);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold-accent);
+      border-radius: 999px;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(24, 54, 41, 0.32);
+      transition: transform 0.2s;
+    }
+
+    .music-fab:active {
+      transform: scale(0.96);
+    }
+
+    .equalizer {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .equalizer span {
+      width: 2.5px;
+      height: 4px;
+      background-color: var(--gold-light);
+      border-radius: 2px;
+      transition: height 0.2s;
+    }
+
+    .music-fab.playing .equalizer span:nth-child(1) { animation: eq 0.6s infinite alternate; }
+    .music-fab.playing .equalizer span:nth-child(2) { animation: eq 0.4s infinite alternate 0.2s; }
+    .music-fab.playing .equalizer span:nth-child(3) { animation: eq 0.7s infinite alternate 0.1s; }
+
+    @keyframes eq {
+      from { height: 3px; }
+      to { height: 12px; }
+    }
+
+    /* ================= PORTADA / HERO ================= */
+    .hero-invite {
+      background: radial-gradient(circle at top, var(--emerald-soft) 0%, var(--emerald-deep) 100%);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 68px 20px 64px;
+      position: relative;
+      border-bottom: 4px solid var(--gold-accent);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .crest-box {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 22px;
+    }
+
+    .eyebrow-invite {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero-invite h1 {
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    .hero-invite h1 span {
+      font-style: italic;
+      color: var(--gold-light);
+      font-weight: 500;
+      padding: 0 6px;
+    }
+
+    .verse-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      color: #E7E2D8;
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+
+    .date-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      border-top: 1px solid rgba(223, 200, 150, 0.45);
+      border-bottom: 1px solid rgba(223, 200, 150, 0.45);
+      padding: 10px 26px;
+      font-size: 0.92rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 34px;
+    }
+
+    /* Cuenta regresiva */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 88px));
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .cd-box {
+      background-color: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(223, 200, 150, 0.35);
+      border-radius: 12px;
+      padding: 12px 8px;
+    }
+
+    .cd-box strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .cd-box span {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+    }
+
+    /* ================= SECCIONES GENERALES ================= */
+    section.invite-sec {
+      padding: 64px 20px;
+    }
+
+    .sec-champagne {
+      background-color: var(--bg-champagne);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .sec-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    .sec-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      margin-bottom: 6px;
+    }
+
+    .sec-header h2 {
+      font-size: clamp(2rem, 4.2vw, 2.7rem);
+      color: var(--emerald-deep);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .sec-header p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* ================= ITINERARIO Y UBICACIONES ================= */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 680px) {
+      .events-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .event-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(30, 29, 27, 0.04);
+    }
+
+    .event-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--bg-champagne);
+      color: var(--gold-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .event-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      color: var(--emerald-deep);
+      margin-bottom: 4px;
+    }
+
+    .event-time {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--gold-accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .event-venue {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .event-addr {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .map-btns {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-map {
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--emerald-deep);
+      color: var(--emerald-deep);
+      transition: all 0.2s;
+    }
+
+    .btn-map.primary {
+      background-color: var(--emerald-deep);
+      color: #FFFFFF;
+    }
+
+    /* ================= VESTIMENTA Y REGALOS ================= */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 680px) {
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-panel {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .info-panel h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--emerald-deep);
+      margin-bottom: 8px;
+    }
+
+    .swatches {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 8px;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px var(--border-soft);
+    }
+
+    .bank-box {
+      background-color: var(--bg-ivory);
+      border: 1px dashed var(--gold-accent);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 14px;
+      font-size: 0.84rem;
+    }
+
+    .btn-copy {
+      margin-top: 8px;
+      background-color: var(--gold-accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= COMPLEMENTO PRO 1: RSVP + PASE DIGITAL QR ================= */
+    .pro-badge {
+      display: inline-block;
+      background-color: var(--emerald-deep);
+      color: var(--gold-light);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .rsvp-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 32px 26px;
+      max-width: 580px;
+      margin: 0 auto;
+      box-shadow: 0 12px 32px rgba(24, 54, 41, 0.06);
+    }
+
+    .field-row {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .field-row label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--emerald-deep);
+      margin-bottom: 5px;
+    }
+
+    .input-editorial {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px; /* Evita auto-zoom en iOS Safari */
+      background-color: var(--bg-ivory);
+      color: var(--ink-dark);
+    }
+
+    .btn-emerald-full {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--emerald-deep);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    /* Tarjeta de Pase Digital Generado */
+    .digital-pass {
+      display: none;
+      margin-top: 24px;
+      background: linear-gradient(145deg, var(--emerald-deep) 0%, #11261D 100%);
+      color: #FFFFFF;
+      border: 2px solid var(--gold-accent);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .digital-pass.visible {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pass-header {
+      border-bottom: 1px dashed rgba(223, 200, 150, 0.45);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pass-header span {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .pass-header h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      margin-top: 2px;
+    }
+
+    .pass-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+    }
+
+    .pass-meta-grid strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+    }
+
+    .qr-frame {
+      background-color: #FFFFFF;
+      padding: 10px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .btn-wa-pass {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--green-wa);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* ================= COMPLEMENTO PRO 2: MURO DE DESEOS + MODO EN VIVO ================= */
+    .wishes-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 740px) {
+      .wishes-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wish-form-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .btn-live-screen {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px;
+      background-color: var(--bg-champagne);
+      color: var(--emerald-deep);
+      border: 1px solid var(--gold-accent);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .wishes-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .wish-bubble {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-left: 3.5px solid var(--gold-accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .wish-bubble p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      font-style: italic;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .wish-bubble small {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+    }
+
+    /* Overlay Modo en Vivo para Pantalla de Salón */
+    .live-projector-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, var(--emerald-soft) 0%, #0E2219 100%);
+      color: #FFFFFF;
+      z-index: 2000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .live-projector-overlay.open {
+      display: flex;
+    }
+
+    .close-projector {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .projector-card {
+      max-width: 720px;
+      border: 2px solid var(--gold-accent);
+      border-radius: 24px;
+      padding: 44px 32px;
+      background-color: rgba(0, 0, 0, 0.25);
+    }
+
+    .projector-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-style: italic;
+      line-height: 1.25;
+      margin: 18px 0;
+    }
+
+    /* ================= FOOTER ================= */
+    footer.invite-footer {
+      background-color: var(--emerald-deep);
+      color: #D4D4D8;
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 0.84rem;
+    }
+
+    footer.invite-footer a {
+      color: var(--gold-light);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DE AGENCIA FORJA DTR -->
+  <div class="dtr-demo-bar">
+    <a href="index.html" class="dtr-back-link">
+      ← Volver a <strong>Forja DTR</strong>
+    </a>
+    <a href="#" id="dtrQuoteLink" class="dtr-quote-btn" target="_blank" rel="noopener noreferrer">
+      Cotizar invitación así →
+    </a>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE MÚSICA AMBIENTAL -->
+  <button type="button" class="music-fab" id="musicToggleBtn" aria-label="Activar música ambiental">
+    <div class="equalizer"><span></span><span></span><span></span></div>
+    <span id="musicLabel">Música</span>
+  </button>
+
+  <!-- PORTADA PRINCIPAL -->
+  <header class="hero-invite">
+    <div class="container">
+      <!-- Monograma Vectorial C & S -->
+      <div class="crest-box">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" stroke="#DFC896" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="41" stroke="#B0873D" stroke-width="0.8" stroke-dasharray="3 3"/>
+          <text x="50" y="58" text-anchor="middle" fill="#FFFFFF" font-family="Cormorant Garamond, serif" font-size="30" font-weight="600">C &amp; S</text>
+        </svg>
+      </div>
+
+      <div class="eyebrow-invite">NOS CASAMOS • CON LA BENDICIÓN DE DIOS Y NUESTROS PADRES</div>
+      <h1>Camila <span>&amp;</span> Sebastián</h1>
+      <p class="verse-quote">
+        “Mejores son dos que uno... porque si cayeren, el uno levantará a su compañero.” — Eclesiastés 4:9-10
+      </p>
+
+      <div class="date-ribbon" id="dynamicDateText">
+        SÁBADO • PRÓXIMAMENTE • CÓRDOBA, VER.
+      </div>
+
+      <!-- Cuenta Regresiva en Tiempo Real -->
+      <div class="countdown-grid">
+        <div class="cd-box">
+          <strong id="cdDays">00</strong>
+          <span>Días</span>
+        </div>
+        <div class="cd-box">
+          <strong id="cdHours">00</strong>
+          <span>Horas</span>
+        </div>
+        <div class="cd-box">
+          <strong id="cdMins">00</strong>
+          <span>Minutos</span>
+        </div>
+        <div class="cd-box">
+          <strong id="cdSecs">00</strong>
+          <span>Segundos</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ITINERARIO Y UBICACIONES GPS -->
+  <section class="invite-sec">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-tag">Itinerario del Gran Día</span>
+        <h2>Dónde y Cuándo Celebramos</h2>
+        <p>Toca los botones de ubicación para abrir la ruta directa en tu navegador GPS.</p>
+      </div>
+
+      <div class="events-grid">
+        <article class="event-card">
+          <div class="event-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-5-13h10M5 21h14a2 2 0 002-2V9l-9-6-9 6v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3>Ceremonia Religiosa</h3>
+          <span class="event-time">5:00 PM • Puntual</span>
+          <p class="event-venue">Parroquia de la Inmaculada Concepción</p>
+          <p class="event-addr">Calle 1 y Av. 3, Centro Histórico, Córdoba, Ver.</p>
+          <div class="map-btns">
+            <a href="https://maps.google.com/?q=Cordoba+Veracruz+Centro" target="_blank" rel="noopener noreferrer" class="btn-map primary">Google Maps</a>
+            <a href="https://waze.com/ul?q=Cordoba+Veracruz" target="_blank" rel="noopener noreferrer" class="btn-map">Abrir en Waze</a>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="event-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V5H7v7z"/>
+            </svg>
+          </div>
+          <h3>Recepción y Banquete</h3>
+          <span class="event-time">7:30 PM • Brindis y Cena</span>
+          <p class="event-venue">Jardín Ex-Hacienda San José</p>
+          <p class="event-addr">Calzada Morelos s/n, Zona Campestre, Córdoba, Ver.</p>
+          <div class="map-btns">
+            <a href="https://maps.google.com/?q=Ex+Hacienda+San+Jose+Cordoba+Veracruz" target="_blank" rel="noopener noreferrer" class="btn-map primary">Google Maps</a>
+            <a href="https://waze.com/ul?q=Cordoba+Veracruz" target="_blank" rel="noopener noreferrer" class="btn-map">Abrir en Waze</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓDIGO DE VESTIMENTA Y MESA DE REGALOS -->
+  <section class="invite-sec sec-champagne">
+    <div class="container">
+      <div class="details-grid">
+        <div class="info-panel">
+          <span class="sec-tag">Dress Code</span>
+          <h3>Etiqueta Formal</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-muted);">
+            Mujeres: Vestido largo o midi elegante.<br/>
+            Hombres: Traje formal y corbata.<br/>
+            <em style="font-size: 0.82rem;">(Reservamos el color blanco y verde esmeralda para los novios).</em>
+          </p>
+          <div class="swatches" title="Paleta sugerida para invitados">
+            <span class="swatch" style="background-color: #C8A97E;"></span>
+            <span class="swatch" style="background-color: #8C6D46;"></span>
+            <span class="swatch" style="background-color: #2C3E50;"></span>
+            <span class="swatch" style="background-color: #4A4A4A;"></span>
+          </div>
+          <small style="color: var(--ink-muted); font-size: 0.76rem;">Tonos sugeridos para invitados</small>
+        </div>
+
+        <div class="info-panel">
+          <span class="sec-tag">Obsequios</span>
+          <h3>Mesa de Regalos</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-muted);">
+            Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, ponemos a tu disposición:
+          </p>
+          <div class="bank-box">
+            <strong>Transferencia / Lluvia de Sobres</strong><br/>
+            BBVA • Camila &amp; Sebastián<br/>
+            CLABE: <span id="clabeText">012 180 01598432109 8</span><br/>
+            <button type="button" class="btn-copy" id="copyClabeBtn">Copiar CLABE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLEMENTO EXTRA 1: RSVP + PASE DIGITAL CON QR -->
+  <section class="invite-sec" id="rsvpSection">
+    <div class="container">
+      <div class="sec-header">
+        <span class="pro-badge">Complemento Extra • Pases Digitales con QR</span>
+        <h2>Confirma tu Asistencia y Obtén tu Pase</h2>
+        <p>Prueba cómo tus invitados confirman su lugar y generan automáticamente su pase digital con código QR y mesa asignada.</p>
+      </div>
+
+      <div class="rsvp-card">
+        <form id="rsvpForm">
+          <div class="field-row">
+            <label for="guestName">Nombre del Invitado o Familia</label>
+            <input type="text" id="guestName" class="input-editorial" placeholder="Ej. Familia Hernández Ruiz" required />
+          </div>
+
+          <div class="field-row">
+            <label for="guestCount">Lugares a confirmar</label>
+            <select id="guestCount" class="input-editorial">
+              <option value="1">1 Persona</option>
+              <option value="2" selected>2 Personas</option>
+              <option value="3">3 Personas</option>
+              <option value="4">4 Personas</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="guestNote">Alergias o nota especial (Opcional)</label>
+            <input type="text" id="guestNote" class="input-editorial" placeholder="Ej. Menú vegetariano, silla para bebé..." />
+          </div>
+
+          <button type="submit" class="btn-emerald-full">
+            Confirmar Asistencia y Generar Pase Digital
+          </button>
+        </form>
+
+        <!-- PASE DIGITAL GENERADO AL INSTANTE -->
+        <div class="digital-pass" id="digitalPassCard">
+          <div class="pass-header">
+            <span>PASE DIGITAL OFICIAL • CAMILA &amp; SEBASTIÁN</span>
+            <h4 id="passGuestName">Familia Invitada</h4>
+          </div>
+
+          <div class="pass-meta-grid">
+            <div>
+              <span>LUGARES</span>
+              <strong id="passSeats">2 Personas</strong>
+            </div>
+            <div>
+              <span>MESA ASIGNADA</span>
+              <strong id="passTable">Mesa 04</strong>
+            </div>
+            <div>
+              <span>FOLIO</span>
+              <strong id="passFolio">#CS-104</strong>
+            </div>
+          </div>
+
+          <div class="qr-frame" id="qrSvgContainer"></div>
+          <p style="font-size: 0.78rem; color: var(--gold-light); margin-bottom: 10px;">
+            Presenta este código QR en la recepción del jardín.
+          </p>
+
+          <button type="button" class="btn-wa-pass" id="sendRsvpWaBtn">
+            📲 Enviar Confirmación por WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLEMENTO EXTRA 2: MURO DE BUENOS DESEOS + MODO EN VIVO -->
+  <section class="invite-sec sec-champagne">
+    <div class="container">
+      <div class="sec-header">
+        <span class="pro-badge">Complemento Extra • Muro &amp; Pantalla en Vivo</span>
+        <h2>Muro de Buenos Deseos</h2>
+        <p>Los invitados dejan sus felicitaciones y pueden proyectarse en tiempo real en las pantallas del salón.</p>
+      </div>
+
+      <div class="wishes-layout">
+        <div class="wish-form-card">
+          <h3 style="font-size: 1.1rem; color: var(--emerald-deep); margin-bottom: 12px;">Escribe una dedicatoria</h3>
+          <div class="field-row">
+            <label for="wishAuthor">Tu Nombre</label>
+            <input type="text" id="wishAuthor" class="input-editorial" placeholder="Ej. Tía Martha y Familia" />
+          </div>
+          <div class="field-row">
+            <label for="wishMessage">Mensaje para los novios</label>
+            <textarea id="wishMessage" rows="3" class="input-editorial" placeholder="¡Muchas felicidades en esta nueva etapa!"></textarea>
+          </div>
+          <button type="button" class="btn-emerald-full" id="postWishBtn">Publicar en el Muro</button>
+
+          <button type="button" class="btn-live-screen" id="openLiveProjectorBtn">
+            📺 Probar Modo en Vivo (Pantalla Salón)
+          </button>
+        </div>
+
+        <div class="wishes-feed" id="wishesFeed"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERLAY MODO EN VIVO PARA PANTALLA DE SALÓN -->
+  <div class="live-projector-overlay" id="liveProjector">
+    <button type="button" class="close-projector" id="closeProjectorBtn">✕ Cerrar Vista Salón</button>
+    <div class="projector-card">
+      <span style="font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light);">
+        EN VIVO • MURO DE DEDICATORIAS
+      </span>
+      <p class="projector-quote" id="projText">“Que Dios bendiga siempre su hogar y multiplique su amor cada día.”</p>
+      <strong id="projAuthor" style="color: var(--gold-light); font-size: 1.1rem;">— Familia Morales</strong>
+      <div style="margin-top: 24px;">
+        <button type="button" id="nextProjWishBtn" style="background: var(--gold-accent); color: #fff; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: pointer;">
+          Siguiente Dedicatoria →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="invite-footer">
+    <p>Camila &amp; Sebastián • Invitación Digital Interactiva</p>
+    <p style="margin-top: 6px;">
+      Diseñada y desarrollada por <a href="index.html">Forja DTR</a> — Plataformas web a la medida.
+    </p>
+  </footer>
+
+  <script>
+    // CONFIGURA TU NÚMERO DE WHATSAPP AQUÍ (521 + 10 dígitos)
+    const TU_WHATSAPP = "5212710000000";
+
+    document.getElementById("dtrQuoteLink").href =
+      `https://wa.me/${TU_WHATSAPP}?text=${encodeURIComponent("Hola Rodrigo, probé la demo de Invitación Digital Interactiva en Forja DTR y quiero cotizar una para mi evento.")}`;
+
+    // ================= 1. FECHA Y CUENTA REGRESIVA DINÁMICA =================
+    // Fija el evento 45 días adelante para que la demo siempre tenga cuenta regresiva activa
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 45);
+    targetDate.setHours(17, 0, 0, 0);
+
+    const meses = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"];
+    document.getElementById("dynamicDateText").textContent =
+      `${targetDate.getDate()} DE ${meses[targetDate.getMonth()]} ${targetDate.getFullYear()} • CÓRDOBA, VER.`;
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, targetDate.getTime() - now);
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / 1000 / 60) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ================= 2. MÚSICA AMBIENTAL SUAVE (WEB AUDIO API) =================
+    let audioCtx = null;
+    let musicInterval = null;
+    let isPlaying = false;
+    let chordStep = 0;
+
+    // Progresión cálida de piano ambiental (Cmaj9 -> Fmaj7 -> Am7 -> Gsus4)
+    const CHORDS = [
+      [261.63, 329.63, 392.00, 493.88, 587.33],
+      [174.61, 261.63, 349.23, 440.00, 523.25],
+      [220.00, 261.63, 329.63, 392.00, 493.88],
+      [196.00, 293.66, 392.00, 523.25, 587.33]
+    ];
+
+    function playAmbientArpeggio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const notes = CHORDS[chordStep % CHORDS.length];
+      chordStep++;
+
+      notes.forEach((freq, idx) => {
+        const startTime = audioCtx.currentTime + idx * 0.42;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.035, startTime + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 2.4);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + 2.5);
+      });
+    }
+
+    const musicBtn = document.getElementById("musicToggleBtn");
+    const musicLabel = document.getElementById("musicLabel");
+
+    musicBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        clearInterval(musicInterval);
+        isPlaying = false;
+        musicBtn.classList.remove("playing");
+        musicLabel.textContent = "Música";
+      } else {
+        isPlaying = true;
+        musicBtn.classList.add("playing");
+        musicLabel.textContent = "Pausar";
+        playAmbientArpeggio();
+        musicInterval = setInterval(playAmbientArpeggio, 2400);
+      }
+    });
+
+    // ================= 3. COPIAR CLABE EN UN TOQUE =================
+    document.getElementById("copyClabeBtn").addEventListener("click", () => {
+      const rawClabe = "012180015984321098";
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(rawClabe).catch(() => {});
+      }
+      const btn = document.getElementById("copyClabeBtn");
+      btn.textContent = "✓ ¡CLABE Copiada!";
+      setTimeout(() => { btn.textContent = "Copiar CLABE"; }, 2000);
+    });
+
+    // ================= 4. GENERADOR DE PASE DIGITAL + QR SVG =================
+    function buildQrSvg(seedText) {
+      const size = 21;
+      let hash = 0;
+      for (let i = 0; i < seedText.length; i++) {
+        hash = ((hash << 5) - hash) + seedText.charCodeAt(i);
+        hash |= 0;
+      }
+
+      const isFinder = (r, c) => {
+        const inTL = r < 7 && c < 7;
+        const inTR = r < 7 && c >= size - 7;
+        const inBL = r >= size - 7 && c < 7;
+        if (!inTL && !inTR && !inBL) return null;
+
+        const lr = inBL ? r - (size - 7) : r;
+        const lc = inTR ? c - (size - 7) : c;
+        if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+        if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+        return false;
+      };
+
+      let rects = "";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const finderVal = isFinder(r, c);
+          let fill = false;
+          if (finderVal !== null) {
+            fill = finderVal;
+          } else {
+            const bit = Math.abs(Math.sin(hash + r * 31 + c * 17));
+            fill = bit > 0.48;
+          }
+          if (fill) {
+            rects += `<rect x="${c * 6}" y="${r * 6}" width="6" height="6" fill="#183629"/>`;
+          }
+        }
+      }
+
+      return `<svg width="132" height="132" viewBox="0 0 ${size * 6} ${size * 6}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+    }
+
+    let lastPassData = null;
+
+    document.getElementById("rsvpForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const seats = document.getElementById("guestCount").value;
+      const note = document.getElementById("guestNote").value.trim();
+      if (!name) return;
+
+      const folio = "#CS-" + Math.floor(100 + Math.random() * 899);
+      const tableNum = "Mesa 0" + (Math.floor(Math.random() * 8) + 1);
+
+      document.getElementById("passGuestName").textContent = name;
+      document.getElementById("passSeats").textContent = seats === "1" ? "1 Persona" : `${seats} Personas`;
+      document.getElementById("passTable").textContent = tableNum;
+      document.getElementById("passFolio").textContent = folio;
+      document.getElementById("qrSvgContainer").innerHTML = buildQrSvg(name + folio);
+
+      const passCard = document.getElementById("digitalPassCard");
+      passCard.classList.add("visible");
+      passCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      lastPassData = { name, seats, tableNum, folio, note };
+    });
+
+    document.getElementById("sendRsvpWaBtn").addEventListener("click", () => {
+      if (!lastPassData) return;
+      let msg = `*CONFIRMACIÓN DE ASISTENCIA — BODA CAMILA & SEBASTIÁN*\n`;
+      msg += `_(Demo Invitación Interactiva por Forja DTR)_\n\n`;
+      msg += `*Invitado:* ${lastPassData.name}\n`;
+      msg += `*Lugares confirmados:* ${lastPassData.seats}\n`;
+      msg += `*Pase Asignado:* ${lastPassData.folio} (${lastPassData.tableNum})\n`;
+      if (lastPassData.note) msg += `*Nota:* ${lastPassData.note}\n`;
+
+      window.open(`https://wa.me/${TU_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    // ================= 5. MURO DE DESEOS + MODO EN VIVO =================
+    const DEFAULT_WISHES = [
+      { author: "Familia Morales", text: "Que Dios bendiga siempre su hogar y multiplique su amor y alegría cada día." },
+      { author: "Andrea y Luis", text: "¡Qué emoción acompañarlos en este gran paso! Les deseamos una vida llena de paz." },
+      { author: "Abuela Elena", text: "Mi bendición siempre con ustedes, hijos. Nunca olviden poner a Dios primero en su casa." }
+    ];
+
+    let wishes = [];
+    try {
+      wishes = JSON.parse(localStorage.getItem("dtr_demo_invite_wishes")) || DEFAULT_WISHES;
+    } catch (e) {
+      wishes = DEFAULT_WISHES;
+    }
+
+    function renderWishes() {
+      const feed = document.getElementById("wishesFeed");
+      feed.innerHTML = wishes.map(w => `
+        <div class="wish-bubble">
+          <p>“${w.text}”</p>
+          <small>— ${w.author}</small>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("postWishBtn").addEventListener("click", () => {
+      const author = document.getElementById("wishAuthor").value.trim() || "Invitado Especial";
+      const text = document.getElementById("wishMessage").value.trim();
+      if (!text) return;
+
+      wishes.unshift({ author, text });
+      try {
+        localStorage.setItem("dtr_demo_invite_wishes", JSON.stringify(wishes));
+      } catch (e) {}
+
+      document.getElementById("wishMessage").value = "";
+      renderWishes();
+    });
+
+    // Proyector Modo en Vivo
+    let projIndex = 0;
+    const projector = document.getElementById("liveProjector");
+
+    function showProjectorWish() {
+      const item = wishes[projIndex % wishes.length];
+      document.getElementById("projText").textContent = `“${item.text}”`;
+      document.getElementById("projAuthor").textContent = `— ${item.author}`;
+    }
+
+    document.getElementById("openLiveProjectorBtn").addEventListener("click", () => {
+      projIndex = 0;
+      showProjectorWish();
+      projector.classList.add("open");
+    });
+
+    document.getElementById("nextProjWishBtn").addEventListener("click", () => {
+      projIndex++;
+      showProjectorWish();
+    });
+
+    document.getElementById("closeProjectorBtn").addEventListener("click", () => {
+      projector.classList.remove("open");
+    });
+
+    renderWishes();
+  </script>
+</body>
+</html>
