@@ -9,8 +9,8 @@
 
   <!-- PWA Manifest e Iconos con LOGO.PNG -->
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="icon" type="image/png" href="LOGO.PNG" />
+  <link rel="apple-touch-icon" href="LOGO.PNG" />
 
   <!-- Tipografías Google Fonts: Plus Jakarta Sans + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -389,11 +389,36 @@
       font-size: 0.95rem;
     }
 
-    /* ================= DEMOS EN VIVO ================= */
+    /* ================= DEMOS EN VIVO (CUADRÍCULA SIMÉTRICA ADAPTATIVA) ================= */
+    .demos-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    /* Por defecto (3, 5, 6+ demos): 3 arriba y las restantes se estiran abajo al ancho disponible */
+    .demos-grid .demo-card {
+      flex: 1 1 calc(33.333% - 20px);
+      min-width: 285px;
+    }
+
+    /* Si hay exactamente 4 demos en pantalla media/grande: 2 arriba y 2 abajo simétricas */
+    @media (min-width: 769px) {
+      .demos-grid:has(.demo-card:nth-child(4):last-child) .demo-card {
+        flex: 1 1 calc(50% - 14px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .demos-grid .demo-card {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+    }
+
     .demo-card {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       background-color: var(--bg-white);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
@@ -413,6 +438,7 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 3px solid var(--forge-orange);
+      flex-shrink: 0;
     }
 
     .demo-dots {
@@ -441,10 +467,11 @@
 
     .demo-body {
       padding: 26px 24px 24px;
-      flex-grow: 1;
+      flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 20px;
     }
 
     .demo-body h3 {
@@ -456,16 +483,21 @@
     .demo-body p {
       font-size: 0.93rem;
       color: var(--steel-gray);
-      margin-bottom: 18px;
+    }
+
+    .demo-footer-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: auto;
     }
 
     .demo-ideal {
       font-size: 0.82rem;
       background-color: var(--bg-smoke);
       color: var(--oxford);
-      padding: 8px 12px;
+      padding: 10px 12px;
       border-radius: 8px;
-      margin-bottom: 20px;
       font-weight: 500;
     }
 
@@ -579,13 +611,13 @@
       margin-bottom: 22px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     .feature-list li {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
+      gap: 10px;
       font-size: 0.9rem;
       color: var(--oxford);
     }
@@ -594,6 +626,7 @@
       color: var(--forge-orange);
       font-weight: 800;
       flex-shrink: 0;
+      line-height: 1.45;
     }
 
     /* Caja de Complementos Extra por separado */
@@ -713,23 +746,27 @@
     .pwa-content p {
       color: #D4D4D8;
       font-size: 0.98rem;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .pwa-benefits {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 28px;
+      gap: 14px;
     }
 
     .pwa-benefits li {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.92rem;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.94rem;
+      line-height: 1.5;
       color: #F4F4F6;
+    }
+
+    .pwa-benefits li span.benefit-text {
+      flex: 1;
     }
 
     .pwa-install-box {
@@ -940,7 +977,7 @@
   <header>
     <div class="container nav-wrapper">
       <a href="#" class="brand-logo" aria-label="Inicio Forja DTR">
-        <img src="logo.png" alt="Logo Forja DTR" class="brand-logo-img" />
+        <img src="LOGO.PNG" alt="Logo Forja DTR" class="brand-logo-img" />
         <span class="brand-text">FORJA <span class="brand-badge">DTR</span></span>
       </a>
 
@@ -988,7 +1025,7 @@
           </div>
           <div class="metric-item">
             <strong>Sin Rentas de Hosting</strong>
-            <span>Alojamiento en la nube incluido sin cobros mensuales forzados.</span>
+            <span>Alojamiento en la nube incluido desde el día uno.</span>
           </div>
           <div class="metric-item">
             <strong>Crecimiento por Etapas</strong>
@@ -1061,99 +1098,91 @@
         </p>
       </div>
 
-      <div class="grid-3">
+      <div class="demos-grid">
         <!-- Demo 1 -->
         <article class="demo-card">
-          <div>
-            <div class="demo-top">
-              <div class="demo-dots"><span></span><span></span><span></span></div>
-              <span class="demo-label">Pedidos B2B + PDF</span>
+          <div class="demo-top">
+            <div class="demo-dots"><span></span><span></span><span></span></div>
+            <span class="demo-label">Pedidos B2B + PDF</span>
+          </div>
+          <div class="demo-body">
+            <div>
+              <h3>Configurador de Pedidos Pro</h3>
+              <p>
+                Catálogo corporativo con tarifas por volumen automáticas, grabado de logotipo vectorial, cálculo de IVA opcional, cotización en PDF y envío a WhatsApp.
+              </p>
             </div>
-            <div class="demo-body">
-              <div>
-                <h3>Configurador de Pedidos Pro</h3>
-                <p>
-                  Catálogo interactivo con precios por mayoreo automáticos, subida de logotipo, cálculo de IVA opcional, comprobante en PDF y envío a WhatsApp.
-                </p>
-              </div>
-              <div>
-                <div class="demo-ideal">Ideal para: Repostería, imprentas, talleres y comercios.</div>
-                <a href="demo-pedidos.html" class="btn btn-primary" style="width: 100%;">
-                  Probar Demo en Vivo →
-                </a>
-              </div>
+            <div class="demo-footer-group">
+              <div class="demo-ideal">Ideal para: Empresas, talleres, imprentas y distribuidores.</div>
+              <a href="demo-pedidos.html" class="btn btn-primary btn-full">
+                Probar Demo en Vivo →
+              </a>
             </div>
           </div>
         </article>
 
         <!-- Demo 2 -->
         <article class="demo-card">
-          <div>
-            <div class="demo-top">
-              <div class="demo-dots"><span></span><span></span><span></span></div>
-              <span class="demo-label">Gastronomía</span>
+          <div class="demo-top">
+            <div class="demo-dots"><span></span><span></span><span></span></div>
+            <span class="demo-label">Gastronomía</span>
+          </div>
+          <div class="demo-body">
+            <div>
+              <h3>Menú Digital Express</h3>
+              <p>
+                Carta interactiva ultrarrápida con categorías, búsqueda instantánea, selección de extras y recepción de pedidos organizados en tu WhatsApp.
+              </p>
             </div>
-            <div class="demo-body">
-              <div>
-                <h3>Menú Digital Express</h3>
-                <p>
-                  Carta interactiva ultrarrápida con categorías, búsqueda instantánea, selección de extras y recepción de pedidos organizados en tu WhatsApp.
-                </p>
-              </div>
-              <div>
-                <div class="demo-ideal">Ideal para: Cafeterías, restaurantes y cocinas económicas.</div>
-                <a href="demo_menu.html" class="btn btn-primary" style="width: 100%;">
-                  Probar Demo en Vivo →
-                </a>
-              </div>
+            <div class="demo-footer-group">
+              <div class="demo-ideal">Ideal para: Cafeterías, restaurantes y cocinas económicas.</div>
+              <a href="demo_menu.html" class="btn btn-primary btn-full">
+                Probar Demo en Vivo →
+              </a>
             </div>
           </div>
         </article>
 
         <!-- Demo 3 -->
         <article class="demo-card">
-          <div>
-            <div class="demo-top">
-              <div class="demo-dots"><span></span><span></span><span></span></div>
-              <span class="demo-label">Comunidad & Música</span>
+          <div class="demo-top">
+            <div class="demo-dots"><span></span><span></span><span></span></div>
+            <span class="demo-label">Comunidad &amp; Música</span>
+          </div>
+          <div class="demo-body">
+            <div>
+              <h3>Atril Digital y Comunidad</h3>
+              <p>
+                Cancionero en vivo con cambio de tono al instante, zoom para escenario, metrónomo visual y plataformas interactivas para grupos y congregaciones.
+              </p>
             </div>
-            <div class="demo-body">
-              <div>
-                <h3>Atril Digital y Comunidad</h3>
-                <p>
-                  Cancionero en vivo con cambio de tono al instante, zoom para escenario, metrónomo visual y plataformas interactivas para grupos y congregaciones.
-                </p>
-              </div>
-              <div>
-                <div class="demo-ideal">Ideal para: Congregaciones, bandas musicales y organizaciones.</div>
-                <a href="demo-musica.html" class="btn btn-primary" style="width: 100%;">
-                  Probar Demo en Vivo →
-                </a>
-              </div>
+            <div class="demo-footer-group">
+              <div class="demo-ideal">Ideal para: Congregaciones, bandas musicales y organizaciones.</div>
+              <a href="demo-musica.html" class="btn btn-primary btn-full">
+                Probar Demo en Vivo →
+              </a>
             </div>
           </div>
         </article>
 
         <!-- Demo 4 -->
         <article class="demo-card">
-          <div>
-            <div class="demo-top">
-              <div class="demo-dots"><span></span><span></span><span></span></div>
-              <span class="demo-label">Eventos &amp; RSVP</span>
+          <div class="demo-top">
+            <div class="demo-dots"><span></span><span></span><span></span></div>
+            <span class="demo-label">Eventos &amp; RSVP</span>
+          </div>
+          <div class="demo-body">
+            <div>
+              <h3>Invitación Digital Interactiva</h3>
+              <p>
+                Cuenta regresiva, música ambiental, rutas GPS, confirmación de asistencia con generación de pase QR y muro de deseos en vivo.
+              </p>
             </div>
-            <div class="demo-body">
-              <div>
-                <h3>Invitación Digital Interactiva</h3>
-                <p>
-                  Cuenta regresiva, música ambiental, rutas GPS, confirmación de asistencia con generación de pase QR y muro de deseos en vivo.
-                </p>
-              </div>
-              <div>
-                <div class="demo-ideal">Ideal para: Bodas, XV años, bautizos y eventos sociales.</div>
-                <a href="demo-invitacion.html" class="btn btn-primary" style="width: 100%;">
-                  Probar Demo en Vivo →
-                </a>
-              </div>
+            <div class="demo-footer-group">
+              <div class="demo-ideal">Ideal para: Bodas, XV años, bautizos y eventos sociales.</div>
+              <a href="demo-invitacion.html" class="btn btn-primary btn-full">
+                Probar Demo en Vivo →
+              </a>
             </div>
           </div>
         </article>
@@ -1270,7 +1299,7 @@
           <span class="featured-badge">Más Versátil</span>
           <div>
             <div class="pkg-header">
-              <span class="pkg-category">Repostería • Imprentas • Talleres • Comercios</span>
+              <span class="pkg-category">Empresas • Imprentas • Talleres • Comercios</span>
               <h3>Tienda y Pedidos a Medida</h3>
               <p class="pkg-desc">Cotiza y vende por pieza o volumen sin hacer cuentas manuales ni perder comprobantes de clientes.</p>
               <div class="price-box">
@@ -1408,14 +1437,23 @@
           </p>
 
           <ul class="pwa-benefits">
-            <li><span class="check-icon">✓</span> <strong>Sin comisiones ni descargas pesadas:</strong> Se instala en 2 segundos desde el navegador.</li>
-            <li><span class="check-icon">✓</span> <strong>Acceso directo con tu marca:</strong> Tu ícono aparece junto a sus apps diarias para que te vuelvan a pedir.</li>
-            <li><span class="check-icon">✓</span> <strong>Compatible con Android y iPhone:</strong> Funciona fluido en Chrome, Edge y Safari.</li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span class="benefit-text"><strong>Sin comisiones ni descargas pesadas:</strong> Se instala en 2 segundos desde el navegador.</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span class="benefit-text"><strong>Acceso directo con tu marca:</strong> Tu ícono aparece junto a sus apps diarias para que te vuelvan a pedir.</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span class="benefit-text"><strong>Compatible con Android y iPhone:</strong> Funciona fluido en Chrome, Edge y Safari.</span>
+            </li>
           </ul>
         </div>
 
         <div class="pwa-install-box">
-          <img src="logo.png" alt="App Forja DTR" class="pwa-app-icon" />
+          <img src="LOGO.PNG" alt="App Forja DTR" class="pwa-app-icon" />
           <h3>App Oficial Forja DTR</h3>
           <p>Instala nuestro portal en tu dispositivo para tener a la mano nuestras demos, paquetes y contacto directo.</p>
 
@@ -1493,7 +1531,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a href="#" class="brand-logo">
-            <img src="logo.png" alt="Logo Forja DTR" class="brand-logo-img" style="height: 36px;" />
+            <img src="LOGO.PNG" alt="Logo Forja DTR" class="brand-logo-img" style="height: 36px;" />
             <span class="brand-text" style="font-size: 1.15rem;">FORJA <span class="brand-badge">DTR</span></span>
           </a>
           <p>
@@ -1576,7 +1614,6 @@
           deferredPrompt = null;
         }
       } else {
-        // Si es iPhone/iPad Safari o ya está instalada, mostrar guía rápida visual
         iosGuide.classList.toggle("visible");
       }
     });
