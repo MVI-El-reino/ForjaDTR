@@ -11,18 +11,19 @@
 
   <style>
     :root {
-      /* Paleta Ejecutiva: Azul Marino, Beige, Negro, Blanco y Dorado */
+      /* Paleta Corporativa: Azul Marino, Beige, Negro, Blanco y Dorado */
+      --obsidian: #070B12;
       --navy-deep: #0B192C;
       --navy-mid: #132A4A;
-      --navy-soft: #1E3E68;
-      --obsidian: #0A0C10;
-      --beige-bg: #F5EFE6;
-      --beige-card: #EFE6D8;
-      --beige-border: #DFD3C3;
+      --navy-light: #1D3E6B;
+      --beige-bg: #F4EFE6;
+      --beige-soft: #FAF6F0;
+      --beige-card: #ECE3D3;
+      --beige-border: #DDD0BC;
       --pure-white: #FFFFFF;
       --gold-main: #C89D3C;
-      --gold-bright: #E2B95B;
-      --gold-soft: rgba(200, 157, 60, 0.14);
+      --gold-bright: #E4BD63;
+      --gold-dark: #9A721E;
       --text-dark: #0F172A;
       --text-muted: #475569;
       --green-ok: #15803D;
@@ -49,16 +50,16 @@
       padding: 0;
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      max-height: 999999px; /* Neutraliza Font Boosting en Chrome Android */
+      max-height: 999999px;
     }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 15px;
       line-height: 1.5;
-      background-color: var(--beige-bg);
+      background: linear-gradient(180deg, #EFE8DC 0%, var(--beige-bg) 35%, #EFE8DC 100%);
       color: var(--text-dark);
-      padding-bottom: 105px;
+      padding-bottom: 110px;
       overflow-x: hidden;
       width: 100%;
     }
@@ -70,7 +71,7 @@
 
     /* ================= BARRA SUPERIOR FORJA DTR ================= */
     .dtr-demo-bar {
-      background-color: var(--dtr-carbon);
+      background: linear-gradient(90deg, #090A0D 0%, var(--dtr-carbon) 100%);
       color: var(--pure-white);
       padding: 10px 16px;
       font-size: 13px;
@@ -80,7 +81,7 @@
       gap: 10px;
       position: sticky;
       top: 0;
-      z-index: 1200;
+      z-index: 1400;
       border-bottom: 2px solid var(--dtr-orange);
     }
 
@@ -99,7 +100,7 @@
     }
 
     .dtr-quote-btn {
-      background-color: var(--dtr-orange);
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
       color: var(--pure-white);
       text-decoration: none;
       font-weight: 700;
@@ -107,27 +108,20 @@
       border-radius: 6px;
       white-space: nowrap;
       font-size: 12px;
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.35);
     }
 
-    /* ================= HERO CORPORATIVO AZUL MARINO & NEGRO ================= */
+    /* ================= HERO LANDING CORPORATIVA ================= */
     .corp-hero {
-      background: linear-gradient(135deg, var(--obsidian) 0%, var(--navy-deep) 55%, var(--navy-mid) 100%);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(200, 157, 60, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(29, 62, 107, 0.45) 0%, transparent 50%),
+        linear-gradient(145deg, var(--obsidian) 0%, var(--navy-deep) 52%, var(--navy-mid) 100%);
       color: var(--pure-white);
-      padding: 36px 16px 40px;
+      padding: 36px 16px 38px;
       border-bottom: 3px solid var(--gold-main);
       position: relative;
       overflow: hidden;
-    }
-
-    .corp-hero::after {
-      content: "";
-      position: absolute;
-      right: -80px;
-      top: -80px;
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(200, 157, 60, 0.16) 0%, transparent 70%);
-      pointer-events: none;
     }
 
     .container {
@@ -148,14 +142,14 @@
     .corp-logo {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
     }
 
     .corp-logo-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      background-color: var(--obsidian);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #162338 0%, var(--obsidian) 100%);
       border: 1.5px solid var(--gold-main);
       display: flex;
       align-items: center;
@@ -163,7 +157,8 @@
       color: var(--gold-bright);
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 19px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
 
     .corp-logo-text strong {
@@ -186,8 +181,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background-color: rgba(200, 157, 60, 0.14);
-      border: 1px solid rgba(200, 157, 60, 0.45);
+      background: rgba(200, 157, 60, 0.14);
+      border: 1px solid rgba(200, 157, 60, 0.48);
       color: var(--gold-bright);
       font-size: 11px;
       font-weight: 700;
@@ -202,7 +197,7 @@
       grid-template-columns: 1.35fr 0.65fr;
       gap: 24px;
       align-items: center;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     @media (max-width: 820px) {
@@ -220,7 +215,9 @@
     }
 
     .corp-hero h1 span {
-      color: var(--gold-bright);
+      background: linear-gradient(90deg, var(--gold-bright) 0%, #F7DC88 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .corp-hero p {
@@ -230,10 +227,11 @@
     }
 
     .hero-highlight-box {
-      background-color: rgba(10, 12, 16, 0.55);
-      border: 1px solid rgba(200, 157, 60, 0.4);
+      background: linear-gradient(145deg, rgba(10, 15, 25, 0.78) 0%, rgba(19, 42, 74, 0.65) 100%);
+      border: 1px solid rgba(200, 157, 60, 0.45);
       border-radius: 14px;
       padding: 16px 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
     }
 
     .hero-highlight-box small {
@@ -264,10 +262,10 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      background-color: rgba(255, 255, 255, 0.06);
+      background: rgba(7, 11, 18, 0.45);
       border: 1px solid rgba(200, 157, 60, 0.35);
       border-radius: 12px;
-      padding: 12px;
+      padding: 10px;
     }
 
     @media (max-width: 560px) {
@@ -278,7 +276,8 @@
     }
 
     .tier-pill {
-      background-color: rgba(10, 12, 16, 0.45);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 8px;
       padding: 10px 12px;
       display: flex;
@@ -306,15 +305,59 @@
       color: var(--gold-bright);
     }
 
+    /* Franja de pilares estilo Landing Page */
+    .value-ribbon {
+      background: linear-gradient(180deg, var(--pure-white) 0%, var(--beige-soft) 100%);
+      border-bottom: 1px solid var(--beige-border);
+      padding: 16px;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .value-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .value-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--navy-deep);
+    }
+
+    .value-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+      border: 1px solid var(--gold-main);
+    }
+
     /* ================= BARRA DE BÚSQUEDA Y FILTROS ================= */
     .filter-toolbar {
-      background-color: var(--pure-white);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--beige-border);
-      padding: 14px 16px;
+      padding: 12px 16px;
       position: sticky;
       top: 41px;
       z-index: 900;
-      box-shadow: 0 4px 14px rgba(11, 25, 44, 0.04);
+      box-shadow: 0 4px 16px rgba(11, 25, 44, 0.06);
     }
 
     .filter-inner {
@@ -342,7 +385,7 @@
       padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--beige-border);
-      background-color: var(--beige-bg);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--beige-bg) 100%);
       color: var(--navy-deep);
       font-size: 13px;
       font-weight: 600;
@@ -352,9 +395,9 @@
     }
 
     .cat-btn.active {
-      background-color: var(--navy-deep);
+      background: linear-gradient(135deg, var(--obsidian) 0%, var(--navy-deep) 100%);
       color: var(--gold-bright);
-      border-color: var(--navy-deep);
+      border-color: var(--gold-main);
     }
 
     .search-box {
@@ -376,7 +419,7 @@
       padding: 9px 12px 9px 34px;
       border-radius: 9px;
       border: 1px solid var(--beige-border);
-      background-color: var(--beige-bg);
+      background-color: var(--beige-soft);
       color: var(--text-dark);
       font-size: 16px; /* Evita auto-zoom en iOS */
       outline: none;
@@ -390,7 +433,7 @@
       color: var(--text-muted);
     }
 
-    /* ================= CATÁLOGO DE PRODUCTOS ================= */
+    /* ================= CATÁLOGO SIMÉTRICO CON DEGRADADOS ================= */
     .catalog-section {
       padding: 28px 16px;
     }
@@ -399,9 +442,10 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
+      align-items: stretch;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       .catalog-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 20px;
@@ -409,66 +453,84 @@
     }
 
     .product-card {
-      background-color: var(--pure-white);
+      background: linear-gradient(180deg, var(--pure-white) 0%, var(--beige-soft) 100%);
       border: 1px solid var(--beige-border);
-      border-radius: 16px;
-      overflow: hidden;
+      border-radius: 18px;
+      overflow: visible;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 8px 24px rgba(11, 25, 44, 0.05);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 28px rgba(11, 25, 44, 0.07);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
     }
 
     .product-card:hover {
-      box-shadow: 0 14px 32px rgba(11, 25, 44, 0.1);
+      box-shadow: 0 16px 36px rgba(11, 25, 44, 0.13);
       border-color: var(--gold-main);
     }
 
-    /* Escaparate técnico superior */
+    /* Escaparate técnico superior con degradado ejecutivo y retícula */
     .blueprint-stage {
-      background: linear-gradient(145deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
-      border-bottom: 2px solid var(--gold-main);
-      padding: 18px 16px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(200, 157, 60, 0.24) 0%, transparent 55%),
+        linear-gradient(145deg, var(--obsidian) 0%, var(--navy-deep) 55%, var(--navy-light) 100%);
+      border-bottom: 2.5px solid var(--gold-main);
+      border-radius: 17px 17px 0 0;
+      padding: 20px 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      height: 165px;
+      height: 172px;
+      flex-shrink: 0;
+    }
+
+    .blueprint-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 17px 17px 0 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+      pointer-events: none;
     }
 
     .sku-tag {
       position: absolute;
       top: 12px;
-      left: 12px;
+      left: 14px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--gold-bright);
-      background-color: rgba(10, 12, 16, 0.72);
-      padding: 4px 9px;
+      background: rgba(7, 11, 18, 0.78);
+      padding: 4px 10px;
       border-radius: 6px;
-      border: 1px solid rgba(200, 157, 60, 0.45);
+      border: 1px solid rgba(200, 157, 60, 0.48);
     }
 
     .cat-tag {
       position: absolute;
       top: 12px;
-      right: 12px;
+      right: 14px;
       font-size: 11px;
       font-weight: 600;
-      color: #E2E8F0;
-      background-color: rgba(255, 255, 255, 0.1);
-      padding: 4px 9px;
+      color: #F1F5F9;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 4px 10px;
       border-radius: 6px;
     }
 
     .card-body {
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      flex-grow: 1;
+      flex: 1;
     }
 
     @media (max-width: 380px) {
@@ -477,14 +539,22 @@
       }
     }
 
+    /* Altura uniforme para título y descripción (garantiza simetría horizontal en PC/Tablet) */
     .card-title-row {
       margin-bottom: 14px;
+      min-height: 76px;
+    }
+
+    @media (max-width: 840px) {
+      .card-title-row {
+        min-height: auto;
+      }
     }
 
     .card-title-row h3 {
       font-size: 18px;
       color: var(--navy-deep);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       line-height: 1.25;
     }
 
@@ -494,29 +564,30 @@
       line-height: 1.45;
     }
 
-    /* Matriz de tarifas por volumen */
+    /* Matriz de tarifas por volumen con degradado */
     .tier-matrix {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
-      background-color: var(--beige-bg);
+      background: linear-gradient(180deg, var(--beige-card) 0%, #E5DAC6 100%);
       border: 1px solid var(--beige-border);
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 6px;
       margin-bottom: 10px;
     }
 
     .tm-cell {
       text-align: center;
-      padding: 6px 4px;
-      border-radius: 7px;
+      padding: 7px 4px;
+      border-radius: 8px;
       transition: all 0.2s;
     }
 
     .tm-cell.active {
-      background-color: var(--navy-deep);
+      background: linear-gradient(135deg, var(--obsidian) 0%, var(--navy-deep) 100%);
       color: var(--pure-white);
-      box-shadow: 0 2px 6px rgba(11, 25, 44, 0.2);
+      border: 1px solid var(--gold-main);
+      box-shadow: 0 3px 8px rgba(11, 25, 44, 0.25);
     }
 
     .tm-cell.active strong {
@@ -526,7 +597,7 @@
     .tm-cell small {
       display: block;
       font-size: 11px;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
     .tm-cell strong {
@@ -537,11 +608,11 @@
     .tier-progress-hint {
       font-size: 12px;
       font-weight: 600;
-      color: var(--navy-mid);
-      background-color: var(--beige-card);
-      border-left: 3px solid var(--gold-main);
-      padding: 6px 10px;
-      border-radius: 0 7px 7px 0;
+      color: var(--navy-deep);
+      background: linear-gradient(90deg, rgba(200, 157, 60, 0.18) 0%, rgba(200, 157, 60, 0.05) 100%);
+      border-left: 3.5px solid var(--gold-main);
+      padding: 7px 10px;
+      border-radius: 0 8px 8px 0;
       margin-bottom: 14px;
     }
 
@@ -552,26 +623,35 @@
 
     .field-label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--navy-deep);
       margin-bottom: 6px;
     }
 
+    /* Contenedor de medidas con altura uniforme para simetría */
     .size-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      min-height: 74px;
+      align-content: flex-start;
+    }
+
+    @media (max-width: 840px) {
+      .size-pills {
+        min-height: auto;
+      }
     }
 
     .size-pill {
       padding: 7px 11px;
       border: 1px solid var(--beige-border);
-      background-color: var(--pure-white);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--beige-soft) 100%);
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       color: var(--text-dark);
@@ -579,12 +659,119 @@
     }
 
     .size-pill.selected {
-      border-color: var(--navy-deep);
-      background-color: var(--navy-deep);
+      border-color: var(--gold-main);
+      background: linear-gradient(135deg, var(--obsidian) 0%, var(--navy-deep) 100%);
       color: var(--gold-bright);
+      box-shadow: 0 3px 8px rgba(11, 25, 44, 0.18);
     }
 
-    .select-box, .text-input {
+    /* ================= SELECTORES DIBUJADOS A MEDIDA (CERO NATIVOS) ================= */
+    .custom-select {
+      position: relative;
+      width: 100%;
+      user-select: none;
+    }
+
+    .cs-trigger {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--beige-border);
+      border-radius: 9px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBF8F3 100%);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .custom-select.open .cs-trigger {
+      border-color: var(--gold-main);
+      box-shadow: 0 0 0 3px rgba(200, 157, 60, 0.18);
+    }
+
+    .cs-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--gold-dark);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .custom-select.open .cs-chevron {
+      transform: rotate(180deg);
+    }
+
+    .cs-menu {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, var(--navy-deep) 0%, var(--obsidian) 100%);
+      border: 1.5px solid var(--gold-main);
+      border-radius: 11px;
+      padding: 5px;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: 0 14px 32px rgba(7, 11, 18, 0.35);
+    }
+
+    .custom-select.open .cs-menu {
+      display: flex;
+    }
+
+    /* Dentro del modal: menú en flujo para evitar cortes con overflow-y */
+    .modal-panel .cs-menu {
+      position: static;
+      margin-top: 6px;
+      box-shadow: none;
+    }
+
+    .cs-option {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: #E2E8F0;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .cs-option:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .cs-option.active {
+      background: rgba(200, 157, 60, 0.2);
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .cs-opt-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .text-input {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--beige-border);
@@ -595,14 +782,14 @@
       color: var(--text-dark);
     }
 
-    .select-box:focus, .text-input:focus {
+    .text-input:focus {
       outline: none;
       border-color: var(--gold-main);
     }
 
     /* Bloque de personalización de logotipo */
     .logo-upload-box {
-      background-color: var(--beige-bg);
+      background: linear-gradient(180deg, rgba(236, 227, 211, 0.55) 0%, rgba(244, 239, 230, 0.85) 100%);
       border: 1px dashed var(--gold-main);
       border-radius: 10px;
       padding: 11px 12px;
@@ -640,7 +827,7 @@
 
     .file-note {
       font-size: 12px;
-      color: #8A6414;
+      color: var(--gold-dark);
       margin-bottom: 6px;
       font-weight: 600;
     }
@@ -650,7 +837,12 @@
       width: 100%;
     }
 
-    /* Cantidad y subtotal en vivo */
+    /* Bloque inferior anclado al fondo de la tarjeta para simetría absoluta */
+    .card-bottom-dock {
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
     .qty-stepper {
       display: flex;
       align-items: center;
@@ -662,7 +854,7 @@
       height: 44px;
       border-radius: 9px;
       border: 1px solid var(--beige-border);
-      background-color: var(--beige-card);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--beige-card) 100%);
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
@@ -671,7 +863,7 @@
     }
 
     .step-btn:active {
-      background-color: var(--navy-deep);
+      background: var(--navy-deep);
       color: var(--gold-bright);
     }
 
@@ -687,7 +879,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background-color: var(--beige-card);
+      background: linear-gradient(135deg, var(--beige-card) 0%, #E5D9C3 100%);
       border: 1px solid var(--beige-border);
       padding: 11px 14px;
       border-radius: 10px;
@@ -708,20 +900,46 @@
     .btn-add-cart {
       width: 100%;
       padding: 13px 16px;
-      background-color: var(--navy-deep);
-      color: var(--pure-white);
-      border: 1.5px solid var(--navy-deep);
+      background: linear-gradient(135deg, var(--obsidian) 0%, var(--navy-deep) 60%, var(--navy-mid) 100%);
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold-main);
       border-radius: 10px;
       font-weight: 700;
       font-size: 14.5px;
       cursor: pointer;
       transition: all 0.2s;
+      box-shadow: 0 6px 16px rgba(11, 25, 44, 0.2);
     }
 
     .btn-add-cart:hover {
-      background-color: var(--obsidian);
-      border-color: var(--gold-main);
-      color: var(--gold-bright);
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--obsidian) 100%);
+      color: var(--pure-white);
+      transform: translateY(-1px);
+    }
+
+    /* Toast de confirmación al acumular partidas */
+    .cart-toast {
+      position: fixed;
+      top: 56px;
+      right: 16px;
+      z-index: 1500;
+      background: linear-gradient(135deg, var(--obsidian) 0%, var(--navy-deep) 100%);
+      color: var(--pure-white);
+      border: 1.5px solid var(--gold-main);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(7, 11, 18, 0.35);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .cart-toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ================= BARRA FLOTANTE INFERIOR ================= */
@@ -742,7 +960,7 @@
       max-width: 1120px;
       margin: 0 auto;
       width: 100%;
-      background: linear-gradient(90deg, var(--obsidian) 0%, var(--navy-deep) 100%);
+      background: linear-gradient(90deg, var(--obsidian) 0%, var(--navy-deep) 55%, var(--navy-mid) 100%);
       color: var(--pure-white);
       border: 2px solid var(--gold-main);
       border-radius: 14px;
@@ -754,11 +972,11 @@
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      box-shadow: 0 14px 30px rgba(10, 12, 16, 0.38);
+      box-shadow: 0 14px 30px rgba(7, 11, 18, 0.42);
     }
 
     .pill-counter {
-      background-color: var(--gold-main);
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-main) 100%);
       color: var(--obsidian);
       padding: 3px 9px;
       border-radius: 999px;
@@ -772,8 +990,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(10, 12, 16, 0.72);
-      z-index: 1300;
+      background-color: rgba(7, 11, 18, 0.76);
+      z-index: 1600;
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -791,7 +1009,7 @@
     }
 
     .modal-panel {
-      background-color: var(--pure-white);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--beige-soft) 100%);
       width: 100%;
       max-width: 620px;
       max-height: 92vh;
@@ -814,7 +1032,7 @@
       justify-content: space-between;
       align-items: center;
       padding-bottom: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--beige-border);
     }
 
@@ -839,7 +1057,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding: 12px 0;
+      padding: 13px 0;
       border-bottom: 1px solid var(--beige-border);
       gap: 12px;
       font-size: 14px;
@@ -852,6 +1070,33 @@
       margin-top: 2px;
     }
 
+    .cart-row-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mini-qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--beige-border);
+      background-color: var(--pure-white);
+      color: var(--navy-deep);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .mini-qty-val {
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 44px;
+      text-align: center;
+      color: var(--navy-deep);
+    }
+
     .link-remove {
       background: none;
       border: none;
@@ -859,7 +1104,7 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 5px;
+      margin-left: 8px;
     }
 
     /* Bloque de dirección guardable con icono de disquete */
@@ -876,7 +1121,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background-color: var(--beige-bg);
+      background-color: var(--pure-white);
       border: 1px solid var(--gold-main);
       color: var(--navy-deep);
       font-size: 12px;
@@ -888,7 +1133,7 @@
 
     /* Caja de Facturación (+16% IVA) y Datos Bancarios */
     .invoice-box {
-      background-color: var(--beige-bg);
+      background-color: var(--beige-card);
       border: 1px solid var(--beige-border);
       border-radius: 12px;
       padding: 14px;
@@ -938,9 +1183,9 @@
     }
 
     .totals-panel {
-      background-color: var(--navy-deep);
+      background: linear-gradient(145deg, var(--obsidian) 0%, var(--navy-deep) 100%);
       color: var(--pure-white);
-      border: 1px solid var(--gold-main);
+      border: 1.5px solid var(--gold-main);
       border-radius: 12px;
       padding: 15px;
       margin: 18px 0;
@@ -973,7 +1218,7 @@
     .btn-pdf-gen {
       width: 100%;
       padding: 14px;
-      background-color: var(--obsidian);
+      background: linear-gradient(135deg, var(--obsidian) 0%, var(--navy-deep) 100%);
       color: var(--gold-bright);
       border: 1.5px solid var(--gold-main);
       border-radius: 11px;
@@ -985,7 +1230,7 @@
     .btn-pdf-backup {
       width: 100%;
       padding: 10px;
-      background-color: var(--beige-bg);
+      background-color: var(--beige-card);
       color: var(--navy-deep);
       border: 1px solid var(--beige-border);
       border-radius: 10px;
@@ -998,13 +1243,30 @@
     .btn-wa-send {
       width: 100%;
       padding: 14px;
-      background-color: var(--green-wa);
+      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
       color: var(--pure-white);
       border: none;
       border-radius: 11px;
       font-weight: 700;
       font-size: 14.5px;
       cursor: pointer;
+    }
+
+    /* Footer Corporativo */
+    .corp-footer {
+      background: linear-gradient(180deg, var(--navy-deep) 0%, var(--obsidian) 100%);
+      color: #CBD5E1;
+      border-top: 2px solid var(--gold-main);
+      padding: 28px 16px;
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .corp-footer a {
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-decoration: none;
     }
   </style>
 </head>
@@ -1020,7 +1282,10 @@
     </a>
   </div>
 
-  <!-- ENCABEZADO CORPORATIVO AZUL MARINO & DORADO -->
+  <!-- TOAST DE CONFIRMACIÓN -->
+  <div class="cart-toast" id="cartToast">✓ Partida agregada a la orden</div>
+
+  <!-- ENCABEZADO LANDING CORPORATIVA AZUL MARINO & DORADO -->
   <header class="corp-hero">
     <div class="container">
       <div class="brand-bar">
@@ -1066,6 +1331,24 @@
     </div>
   </header>
 
+  <!-- FRANJA DE BENEFICIOS OPERATIVOS -->
+  <div class="value-ribbon">
+    <div class="container value-grid">
+      <div class="value-item">
+        <span class="value-icon">01</span>
+        <span><strong>Acumulación inteligente:</strong> Si sumas más piezas del mismo modelo, mejora tu tarifa automáticamente.</span>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">02</span>
+        <span><strong>Facturación CFDI +16% IVA:</strong> Desglose fiscal listo y cuentas bancarias diferenciadas.</span>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">03</span>
+        <span><strong>Cotización PDF al instante:</strong> Descarga tu orden formal con folio y envíala por WhatsApp.</span>
+      </div>
+    </div>
+  </div>
+
   <!-- BARRA DE FILTROS Y BUSCADOR -->
   <div class="filter-toolbar">
     <div class="container filter-inner">
@@ -1080,12 +1363,20 @@
     </div>
   </div>
 
-  <!-- CATÁLOGO INTERACTIVO -->
+  <!-- CATÁLOGO INTERACTIVO SIMÉTRICO -->
   <main class="catalog-section">
     <div class="container">
       <div class="catalog-grid" id="catalogGrid"></div>
     </div>
   </main>
+
+  <!-- FOOTER -->
+  <footer class="corp-footer">
+    <p>Vértice Corp • Catálogo Interactivo de Suministros Empresariales</p>
+    <p style="margin-top: 4px;">
+      Sistema de pedidos B2B con cotizador PDF desarrollado por <a href="index.html">Forja DTR</a>.
+    </p>
+  </footer>
 
   <!-- BARRA FLOTANTE DEL PEDIDO -->
   <div class="floating-bar" id="floatingBar">
@@ -1111,13 +1402,32 @@
         <input type="text" id="custName" class="text-input" placeholder="Ej. Grupo Industrial del Golfo S.A." />
       </div>
 
+      <!-- Select Dibujado: Modalidad de Entrega -->
       <div class="field-block">
-        <label class="field-label" for="deliveryMode">Modalidad de Entrega</label>
-        <select id="deliveryMode" class="select-box">
-          <option value="0">Recolección en Centro de Distribución (Sin costo)</option>
-          <option value="120">Mensajería Local Ejecutiva (+$120 MXN)</option>
-          <option value="350">Paquetería Nacional Asegurada (+$350 MXN — Gratis en compras +$6,500)</option>
-        </select>
+        <span class="field-label">Modalidad de Entrega</span>
+        <div class="custom-select" id="cs-delivery">
+          <input type="hidden" id="deliveryMode" value="0" />
+          <button type="button" class="cs-trigger" onclick="toggleCustomSelect('cs-delivery')">
+            <span class="cs-label">Recolección en Centro de Distribución (Sin costo)</span>
+            <svg class="cs-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="cs-menu">
+            <button type="button" class="cs-option active" onclick="pickCustomOption('cs-delivery', '0', 'Recolección en Centro de Distribución (Sin costo)', onDeliveryModeChange)">
+              <span>Recolección en Centro de Distribución</span>
+              <span class="cs-opt-badge">$0 MXN</span>
+            </button>
+            <button type="button" class="cs-option" onclick="pickCustomOption('cs-delivery', '120', 'Mensajería Local Ejecutiva (+$120 MXN)', onDeliveryModeChange)">
+              <span>Mensajería Local Ejecutiva</span>
+              <span class="cs-opt-badge">+$120 MXN</span>
+            </button>
+            <button type="button" class="cs-option" onclick="pickCustomOption('cs-delivery', '350', 'Paquetería Nacional Asegurada (+$350 MXN)', onDeliveryModeChange)">
+              <span>Paquetería Nacional (Gratis +$6,500)</span>
+              <span class="cs-opt-badge">+$350 MXN</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="field-block" id="shippingAddressBlock" style="display:none;">
@@ -1140,10 +1450,27 @@
         <div class="fiscal-fields" id="fiscalFields">
           <input type="text" id="fiscalRfc" class="text-input" placeholder="RFC (Ej. GIG210514AB9)" />
           <input type="text" id="fiscalName" class="text-input" placeholder="Razón Social completa" />
-          <select id="fiscalCfdi" class="select-box">
-            <option value="G03 - Gastos en general">Uso CFDI: G03 - Gastos en general</option>
-            <option value="G01 - Adquisición de mercancías">Uso CFDI: G01 - Adquisición de mercancías</option>
-          </select>
+
+          <!-- Select Dibujado: Uso CFDI -->
+          <div class="custom-select" id="cs-cfdi">
+            <input type="hidden" id="fiscalCfdi" value="G03 - Gastos en general" />
+            <button type="button" class="cs-trigger" onclick="toggleCustomSelect('cs-cfdi')">
+              <span class="cs-label">Uso CFDI: G03 - Gastos en general</span>
+              <svg class="cs-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div class="cs-menu">
+              <button type="button" class="cs-option active" onclick="pickCustomOption('cs-cfdi', 'G03 - Gastos en general', 'Uso CFDI: G03 - Gastos en general')">
+                <span>G03 - Gastos en general</span>
+                <span class="cs-opt-badge">SAT</span>
+              </button>
+              <button type="button" class="cs-option" onclick="pickCustomOption('cs-cfdi', 'G01 - Adquisición de mercancías', 'Uso CFDI: G01 - Adquisición de mercancías')">
+                <span>G01 - Adquisición de mercancías</span>
+                <span class="cs-opt-badge">SAT</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="bank-card" id="bankDetailsBox"></div>
@@ -1188,7 +1515,7 @@
   </div>
 
   <script>
-    // CONFIGURA TU NÚMERO DE WHATSAPP AQUÍ (521 + 10 dígitos)
+    // CONFIGURA TU NÚMERO DE WHATSAPP 
     const TU_WHATSAPP = "522711700530";
     const LOGO_SETUP_FEE = 450; // Cargo único por matriz de grabado láser / serigrafía vectorial
 
@@ -1215,11 +1542,11 @@
         ],
         svg: `<svg width="160" height="115" viewBox="0 0 160 115" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="64" y="16" width="32" height="12" rx="3" fill="#C89D3C" stroke="#FFFFFF" stroke-width="1.3"/>
-                <rect x="60" y="28" width="40" height="70" rx="7" fill="#0A0C10" stroke="#E2B95B" stroke-width="1.6"/>
+                <rect x="60" y="28" width="40" height="70" rx="7" fill="#070B12" stroke="#E4BD63" stroke-width="1.6"/>
                 <line x1="60" y1="42" x2="100" y2="42" stroke="#C89D3C" stroke-width="1.2"/>
-                <circle cx="80" cy="64" r="10" stroke="#E2B95B" stroke-width="1.2" stroke-dasharray="2 2"/>
+                <circle cx="80" cy="64" r="10" stroke="#E4BD63" stroke-width="1.2" stroke-dasharray="2 2"/>
                 <line x1="114" y1="28" x2="114" y2="98" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2 2"/>
-                <text x="128" y="66" fill="#E2B95B" font-size="8" font-family="Inter" font-weight="700">INOX 304</text>
+                <text x="128" y="66" fill="#E4BD63" font-size="8" font-family="Inter" font-weight="700">INOX 304</text>
               </svg>`
       },
       {
@@ -1238,11 +1565,11 @@
           { name: "Negro Ejecutivo + Canto Dorado", extra: 18 }
         ],
         svg: `<svg width="160" height="115" viewBox="0 0 160 115" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="44" y="20" width="54" height="75" rx="5" fill="#F5EFE6" stroke="#C89D3C" stroke-width="1.8"/>
-                <rect x="44" y="20" width="10" height="75" rx="2" fill="#0A0C10"/>
+                <rect x="44" y="20" width="54" height="75" rx="5" fill="#F4EFE6" stroke="#C89D3C" stroke-width="1.8"/>
+                <rect x="44" y="20" width="10" height="75" rx="2" fill="#070B12"/>
                 <line x1="86" y1="20" x2="86" y2="95" stroke="#C89D3C" stroke-width="2"/>
                 <rect x="62" y="36" width="18" height="10" rx="2" stroke="#0B192C" stroke-width="1.2"/>
-                <rect x="110" y="24" width="6" height="66" rx="3" fill="#E2B95B" stroke="#0A0C10" stroke-width="1"/>
+                <rect x="110" y="24" width="6" height="66" rx="3" fill="#E4BD63" stroke="#070B12" stroke-width="1"/>
                 <polygon points="110,90 116,90 113,98" fill="#FFFFFF"/>
               </svg>`
       },
@@ -1254,17 +1581,17 @@
         desc: "Mochila ejecutiva impermeable porta-laptop 15.6\" con puerto USB externo + batería portátil de 10,000 mAh.",
         sizes: [
           { label: "Edición Esencial (15.6\")", retail: 690, mid: 580, wholesale: 495 },
-          { label: "Edición Directiva (+Mouse Inalámbrico)", retail: 840, mid: 705, wholesale: 605 }
+          { label: "Edición Directiva (+Mouse)", retail: 840, mid: 705, wholesale: 605 }
         ],
         finishes: [
           { name: "Azul Marino Corporativo", extra: 0 },
           { name: "Negro Carbón Balístico", extra: 25 }
         ],
         svg: `<svg width="160" height="115" viewBox="0 0 160 115" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="38" y="26" width="52" height="68" rx="12" fill="#0A0C10" stroke="#E2B95B" stroke-width="1.6"/>
+                <rect x="38" y="26" width="52" height="68" rx="12" fill="#070B12" stroke="#E4BD63" stroke-width="1.6"/>
                 <path d="M54 26C54 17 74 17 74 26" stroke="#C89D3C" stroke-width="2.2" fill="none"/>
                 <rect x="46" y="54" width="36" height="30" rx="5" fill="#132A4A" stroke="#C89D3C" stroke-width="1.2"/>
-                <rect x="102" y="42" width="24" height="46" rx="4" fill="#F5EFE6" stroke="#C89D3C" stroke-width="1.6"/>
+                <rect x="102" y="42" width="24" height="46" rx="4" fill="#F4EFE6" stroke="#C89D3C" stroke-width="1.6"/>
                 <path d="M114 56L110 65H115L113 74L119 64H114L114 56Z" fill="#0B192C"/>
               </svg>`
       },
@@ -1277,7 +1604,7 @@
         sizes: [
           { label: "30 × 20 cm (Sala / Oficina)", retail: 320, mid: 268, wholesale: 230 },
           { label: "50 × 35 cm (Recepción)", retail: 490, mid: 410, wholesale: 350 },
-          { label: "80 × 50 cm (Fachada Interior)", retail: 780, mid: 655, wholesale: 560 }
+          { label: "80 × 50 cm (Fachada)", retail: 780, mid: 655, wholesale: 560 }
         ],
         finishes: [
           { name: "Azul Marino + Letras Doradas 3D", extra: 0 },
@@ -1285,12 +1612,12 @@
           { name: "Retroiluminación LED Cálida", extra: 140 }
         ],
         svg: `<svg width="160" height="115" viewBox="0 0 160 115" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="30" y="26" width="100" height="62" rx="6" fill="#0A0C10" stroke="#E2B95B" stroke-width="1.8"/>
-                <circle cx="38" cy="34" r="2.5" fill="#E2B95B"/>
-                <circle cx="122" cy="34" r="2.5" fill="#E2B95B"/>
-                <circle cx="38" cy="80" r="2.5" fill="#E2B95B"/>
-                <circle cx="122" cy="80" r="2.5" fill="#E2B95B"/>
-                <line x1="52" y1="52" x2="108" y2="52" stroke="#E2B95B" stroke-width="2.5"/>
+                <rect x="30" y="26" width="100" height="62" rx="6" fill="#070B12" stroke="#E4BD63" stroke-width="1.8"/>
+                <circle cx="38" cy="34" r="2.5" fill="#E4BD63"/>
+                <circle cx="122" cy="34" r="2.5" fill="#E4BD63"/>
+                <circle cx="38" cy="80" r="2.5" fill="#E4BD63"/>
+                <circle cx="122" cy="80" r="2.5" fill="#E4BD63"/>
+                <line x1="52" y1="52" x2="108" y2="52" stroke="#E4BD63" stroke-width="2.5"/>
                 <line x1="62" y1="62" x2="98" y2="62" stroke="#94A3B8" stroke-width="1.5"/>
               </svg>`
       }
@@ -1298,6 +1625,7 @@
 
     // Estado por tarjeta y filtros
     const selectedSizeIndex = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    const selectedFinishIndex = { 1: 0, 2: 0, 3: 0, 4: 0 };
     let activeCategory = "Todos";
     let searchQuery = "";
 
@@ -1309,11 +1637,49 @@
       cart = [];
     }
 
+    // ================= MOTOR DE SELECTORES DIBUJADOS A MEDIDA =================
+    window.toggleCustomSelect = function(csId) {
+      const target = document.getElementById(csId);
+      const wasOpen = target.classList.contains("open");
+      document.querySelectorAll(".custom-select.open").forEach(el => el.classList.remove("open"));
+      if (!wasOpen) target.classList.add("open");
+    };
+
+    window.pickCustomOption = function(csId, val, displayLabel, callbackFn) {
+      const container = document.getElementById(csId);
+      container.querySelector("input[type='hidden']").value = val;
+      container.querySelector(".cs-label").textContent = displayLabel;
+
+      container.querySelectorAll(".cs-option").forEach(opt => {
+        opt.classList.toggle("active", opt.textContent.includes(displayLabel.split(" (")[0]));
+      });
+
+      container.classList.remove("open");
+      if (typeof callbackFn === "function") callbackFn(val);
+    };
+
+    // Cerrar menús dibujados al tocar fuera
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".custom-select")) {
+        document.querySelectorAll(".custom-select.open").forEach(el => el.classList.remove("open"));
+      }
+    });
+
+    // ================= UTILIDADES DE PRECIO Y NOTIFICACIÓN =================
     function saveCart() {
       try {
         localStorage.setItem("dtr_vertice_cart", JSON.stringify(cart));
       } catch (e) {}
       updateFloatingBar();
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const toast = document.getElementById("cartToast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
     function getVolumeTier(sizeObj, qty) {
@@ -1324,7 +1690,7 @@
 
     function getTierHintText(qty) {
       if (qty >= 50) return "★ Tarifa máxima de Distribuidor desbloqueada (-28%)";
-      if (qty >= 12) return `✓ Precio Corporativo activo • Agrega ${50 - qty} pzas más para tarifa Distribuidor`;
+      if (qty >= 12) return `✓ Precio Corporativo activo • Agrega ${50 - qty} pzas más para Distribuidor`;
       return `Tip: Agrega ${12 - qty} pzas más para activar Precio Corporativo (-16%)`;
     }
 
@@ -1349,7 +1715,7 @@
       renderCatalog();
     });
 
-    // ================= RENDER DE CATÁLOGO =================
+    // ================= RENDER DE CATÁLOGO SIMÉTRICO =================
     function renderCatalog() {
       const grid = document.getElementById("catalogGrid");
       const filtered = CATALOG.filter(item => {
@@ -1367,99 +1733,117 @@
 
       grid.innerHTML = filtered.map(item => {
         const sIdx = selectedSizeIndex[item.id] || 0;
+        const fIdx = selectedFinishIndex[item.id] || 0;
         const sizeObj = item.sizes[sIdx];
+        const finObj = item.finishes[fIdx];
+        const finDisplay = finObj.extra > 0 ? `${finObj.name} (+$${finObj.extra}/pza)` : finObj.name;
 
         return `
           <article class="product-card">
-            <div>
-              <div class="blueprint-stage">
-                <span class="sku-tag">${item.sku}</span>
-                <span class="cat-tag">${item.category}</span>
-                ${item.svg}
+            <div class="blueprint-stage">
+              <span class="sku-tag">${item.sku}</span>
+              <span class="cat-tag">${item.category}</span>
+              ${item.svg}
+            </div>
+
+            <div class="card-body">
+              <div>
+                <div class="card-title-row">
+                  <h3>${item.name}</h3>
+                  <p>${item.desc}</p>
+                </div>
+
+                <div class="tier-matrix">
+                  <div class="tm-cell active" id="tm-retail-${item.id}">
+                    <small>1–11 pzas</small>
+                    <strong id="pr-retail-${item.id}">$${sizeObj.retail}</strong>
+                  </div>
+                  <div class="tm-cell" id="tm-mid-${item.id}">
+                    <small>12–49 pzas</small>
+                    <strong id="pr-mid-${item.id}">$${sizeObj.mid}</strong>
+                  </div>
+                  <div class="tm-cell" id="tm-wholesale-${item.id}">
+                    <small>50+ pzas</small>
+                    <strong id="pr-wholesale-${item.id}">$${sizeObj.wholesale}</strong>
+                  </div>
+                </div>
+
+                <div class="tier-progress-hint" id="hint-${item.id}">
+                  ${getTierHintText(1)}
+                </div>
+
+                <div class="field-block">
+                  <span class="field-label">1. Presentación / Medida</span>
+                  <div class="size-pills" id="sizes-${item.id}">
+                    ${item.sizes.map((sz, idx) => `
+                      <button type="button" class="size-pill ${idx === sIdx ? 'selected' : ''}" onclick="selectProductSize(${item.id}, ${idx})">
+                        ${sz.label}
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <!-- SELECT DIBUJADO A MEDIDA: COLOR Y ACABADO -->
+                <div class="field-block">
+                  <span class="field-label">2. Color y Acabado Ejecutivo</span>
+                  <div class="custom-select" id="cs-fin-${item.id}">
+                    <input type="hidden" id="fin-${item.id}" value="${fIdx}" />
+                    <button type="button" class="cs-trigger" onclick="toggleCustomSelect('cs-fin-${item.id}')">
+                      <span class="cs-label">${finDisplay}</span>
+                      <svg class="cs-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                      </svg>
+                    </button>
+                    <div class="cs-menu">
+                      ${item.finishes.map((f, idx) => {
+                        const labelTxt = f.extra > 0 ? `${f.name} (+$${f.extra}/pza)` : f.name;
+                        return `
+                          <button type="button" class="cs-option ${idx === fIdx ? 'active' : ''}" onclick="selectProductFinish(${item.id}, ${idx}, '${labelTxt}')">
+                            <span>${f.name}</span>
+                            <span class="cs-opt-badge">${f.extra > 0 ? `+$${f.extra}/pza` : 'Incluido'}</span>
+                          </button>
+                        `;
+                      }).join("")}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Personalización con logotipo vectorial -->
+                <div class="logo-upload-box">
+                  <label class="logo-check-row">
+                    <span>3. Grabar logotipo de mi empresa</span>
+                    <input type="checkbox" id="logo-chk-${item.id}" onchange="toggleLogoBox(${item.id})" />
+                  </label>
+                  <div class="file-drop-area" id="logo-area-${item.id}">
+                    <div class="file-note">Matriz láser/serigrafía única: +$${LOGO_SETUP_FEE} MXN (.AI, .EPS, .PDF, .SVG)</div>
+                    <input type="file" id="logo-file-${item.id}" class="file-input-custom" accept=".ai,.eps,.pdf,.svg,.png" />
+                  </div>
+                </div>
               </div>
 
-              <div class="card-body">
-                <div>
-                  <div class="card-title-row">
-                    <h3>${item.name}</h3>
-                    <p>${item.desc}</p>
-                  </div>
-
-                  <div class="tier-matrix">
-                    <div class="tm-cell active" id="tm-retail-${item.id}">
-                      <small>1–11 pzas</small>
-                      <strong id="pr-retail-${item.id}">$${sizeObj.retail}</strong>
-                    </div>
-                    <div class="tm-cell" id="tm-mid-${item.id}">
-                      <small>12–49 pzas</small>
-                      <strong id="pr-mid-${item.id}">$${sizeObj.mid}</strong>
-                    </div>
-                    <div class="tm-cell" id="tm-wholesale-${item.id}">
-                      <small>50+ pzas</small>
-                      <strong id="pr-wholesale-${item.id}">$${sizeObj.wholesale}</strong>
-                    </div>
-                  </div>
-
-                  <div class="tier-progress-hint" id="hint-${item.id}">
-                    ${getTierHintText(1)}
-                  </div>
-
-                  <div class="field-block">
-                    <span class="field-label">1. Presentación / Medida</span>
-                    <div class="size-pills" id="sizes-${item.id}">
-                      ${item.sizes.map((sz, idx) => `
-                        <button type="button" class="size-pill ${idx === sIdx ? 'selected' : ''}" onclick="selectProductSize(${item.id}, ${idx})">
-                          ${sz.label}
-                        </button>
-                      `).join("")}
-                    </div>
-                  </div>
-
-                  <div class="field-block">
-                    <label class="field-label" for="fin-${item.id}">2. Color y Acabado Ejecutivo</label>
-                    <select id="fin-${item.id}" class="select-box" onchange="recalcProduct(${item.id})">
-                      ${item.finishes.map((f, idx) => `
-                        <option value="${idx}">${f.name} ${f.extra > 0 ? `(+$${f.extra}/pza)` : ''}</option>
-                      `).join("")}
-                    </select>
-                  </div>
-
-                  <!-- Personalización con logotipo vectorial -->
-                  <div class="logo-upload-box">
-                    <label class="logo-check-row">
-                      <span>3. Grabar logotipo de mi empresa</span>
-                      <input type="checkbox" id="logo-chk-${item.id}" onchange="toggleLogoBox(${item.id})" />
-                    </label>
-                    <div class="file-drop-area" id="logo-area-${item.id}">
-                      <div class="file-note">Preparación única de matriz láser/serigrafía: +$${LOGO_SETUP_FEE} MXN (.AI, .EPS, .PDF, .SVG)</div>
-                      <input type="file" id="logo-file-${item.id}" class="file-input-custom" accept=".ai,.eps,.pdf,.svg,.png" />
-                    </div>
-                  </div>
-
-                  <div class="field-block">
-                    <label class="field-label" for="qty-${item.id}">4. Cantidad de Unidades</label>
-                    <div class="qty-stepper">
-                      <button type="button" class="step-btn" onclick="stepProductQty(${item.id}, -6)">-6</button>
-                      <input type="number" id="qty-${item.id}" class="text-input qty-number" value="1" min="1" oninput="recalcProduct(${item.id})" />
-                      <button type="button" class="step-btn" onclick="stepProductQty(${item.id}, 6)">+6</button>
-                    </div>
+              <!-- BLOQUE INFERIOR UNIFICADO PARA SIMETRÍA -->
+              <div class="card-bottom-dock">
+                <div class="field-block" style="margin-bottom: 0;">
+                  <label class="field-label" for="qty-${item.id}">4. Cantidad de Unidades</label>
+                  <div class="qty-stepper">
+                    <button type="button" class="step-btn" onclick="stepProductQty(${item.id}, -6)">-6</button>
+                    <input type="number" id="qty-${item.id}" class="text-input qty-number" value="1" min="1" oninput="recalcProduct(${item.id})" />
+                    <button type="button" class="step-btn" onclick="stepProductQty(${item.id}, 6)">+6</button>
                   </div>
                 </div>
 
-                <div>
-                  <div class="subtotal-strip">
-                    <div>
-                      <span style="font-size: 12px; color: var(--text-muted);">Unitario:</span>
-                      <strong id="unit-out-${item.id}" style="font-size: 14px;">$${sizeObj.retail} MXN</strong>
-                      <span class="badge-save" id="save-out-${item.id}" style="display:none;"></span>
-                    </div>
-                    <strong id="line-out-${item.id}" style="font-size: 16px; color: var(--navy-deep);">$${sizeObj.retail} MXN</strong>
+                <div class="subtotal-strip">
+                  <div>
+                    <span style="font-size: 12px; color: var(--text-muted);">Unitario:</span>
+                    <strong id="unit-out-${item.id}" style="font-size: 14px;">$${sizeObj.retail} MXN</strong>
+                    <span class="badge-save" id="save-out-${item.id}" style="display:none;"></span>
                   </div>
-
-                  <button type="button" class="btn-add-cart" onclick="addConfiguredItem(${item.id})">
-                    Agregar Partida a la Orden
-                  </button>
+                  <strong id="line-out-${item.id}" style="font-size: 16px; color: var(--navy-deep);">$${sizeObj.retail} MXN</strong>
                 </div>
+
+                <button type="button" class="btn-add-cart" onclick="addConfiguredItem(${item.id})">
+                  + Agregar Partida a la Orden
+                </button>
               </div>
             </div>
           </article>
@@ -1482,6 +1866,16 @@
       recalcProduct(id);
     };
 
+    window.selectProductFinish = function(id, idx, labelTxt) {
+      selectedFinishIndex[id] = idx;
+      const cs = document.getElementById(`cs-fin-${id}`);
+      cs.querySelector("input[type='hidden']").value = idx;
+      cs.querySelector(".cs-label").textContent = labelTxt;
+      cs.querySelectorAll(".cs-option").forEach((opt, i) => opt.classList.toggle("active", i === idx));
+      cs.classList.remove("open");
+      recalcProduct(id);
+    };
+
     window.toggleLogoBox = function(id) {
       const checked = document.getElementById(`logo-chk-${id}`).checked;
       document.getElementById(`logo-area-${id}`).classList.toggle("visible", checked);
@@ -1498,7 +1892,7 @@
     window.recalcProduct = function(id) {
       const item = CATALOG.find(p => p.id === id);
       const sz = item.sizes[selectedSizeIndex[id]];
-      const fin = item.finishes[parseInt(document.getElementById(`fin-${id}`).value)];
+      const fin = item.finishes[parseInt(document.getElementById(`fin-${id}`).value) || 0];
       const qty = Math.max(1, parseInt(document.getElementById(`qty-${id}`).value) || 1);
       const hasLogo = document.getElementById(`logo-chk-${id}`).checked;
 
@@ -1526,40 +1920,75 @@
       }
     };
 
+    // ================= ACUMULACIÓN DE PARTIDAS DEL MISMO TIPO =================
+    function recalculateCartRow(row) {
+      const item = CATALOG.find(p => p.id === row.productId);
+      if (!item) return;
+      const sz = item.sizes[row.sizeIdx];
+      const fin = item.finishes[row.finIdx];
+      const tier = getVolumeTier(sz, row.qty);
+
+      row.tierName = tier.name;
+      row.unitPrice = tier.price + fin.extra;
+      row.plateCharge = row.hasLogo ? LOGO_SETUP_FEE : 0;
+      row.totalPrice = (row.unitPrice * row.qty) + row.plateCharge;
+      row.totalSavings = (sz.retail - tier.price) * row.qty;
+    }
+
     window.addConfiguredItem = function(id) {
       const item = CATALOG.find(p => p.id === id);
-      const sz = item.sizes[selectedSizeIndex[id]];
-      const fin = item.finishes[parseInt(document.getElementById(`fin-${id}`).value)];
-      const qty = Math.max(1, parseInt(document.getElementById(`qty-${id}`).value) || 1);
+      const sizeIdx = selectedSizeIndex[id] || 0;
+      const finIdx = parseInt(document.getElementById(`fin-${id}`).value) || 0;
+      const sz = item.sizes[sizeIdx];
+      const fin = item.finishes[finIdx];
+      const qtyToAdd = Math.max(1, parseInt(document.getElementById(`qty-${id}`).value) || 1);
       const hasLogo = document.getElementById(`logo-chk-${id}`).checked;
       const fileInput = document.getElementById(`logo-file-${id}`);
-      const fileName = (hasLogo && fileInput.files.length > 0)
-        ? fileInput.files[0].name
-        : (hasLogo ? "Archivo vectorial pendiente por enviar" : "");
+      const uploadedName = (hasLogo && fileInput.files.length > 0) ? fileInput.files[0].name : "";
 
-      const tier = getVolumeTier(sz, qty);
-      const unitPrice = tier.price + fin.extra;
-      const plateCharge = hasLogo ? LOGO_SETUP_FEE : 0;
-      const totalPrice = (unitPrice * qty) + plateCharge;
-      const totalSavings = (sz.retail - tier.price) * qty;
+      // Llave única por producto + presentación + acabado + opción de grabado
+      const configKey = `${id}|${sizeIdx}|${finIdx}|${hasLogo ? 1 : 0}`;
+      const existing = cart.find(row => row.configKey === configKey);
 
-      cart.push({
-        uid: Date.now(),
-        sku: item.sku,
-        name: item.name,
-        size: sz.label,
-        finish: fin.name,
-        qty,
-        tierName: tier.name,
-        unitPrice,
-        hasLogo,
-        plateCharge,
-        fileName,
-        totalPrice,
-        totalSavings
-      });
+      if (existing) {
+        existing.qty += qtyToAdd;
+        if (uploadedName) existing.fileName = uploadedName;
+        recalculateCartRow(existing);
+        saveCart();
+        showToast(`✓ Acumulado: ${existing.qty}× ${existing.name} (${existing.tierName})`);
+      } else {
+        const newRow = {
+          uid: Date.now(),
+          configKey,
+          productId: id,
+          sizeIdx,
+          finIdx,
+          sku: item.sku,
+          name: item.name,
+          size: sz.label,
+          finish: fin.name,
+          qty: qtyToAdd,
+          hasLogo,
+          fileName: uploadedName || (hasLogo ? "Archivo vectorial pendiente por enviar" : "")
+        };
+        recalculateCartRow(newRow);
+        cart.push(newRow);
+        saveCart();
+        showToast(`✓ Agregado: ${newRow.qty}× ${newRow.name}`);
+      }
+    };
 
+    window.adjustCartRowQty = function(uid, delta) {
+      const row = cart.find(i => i.uid === uid);
+      if (!row) return;
+      row.qty += delta;
+      if (row.qty <= 0) {
+        deleteCartRow(uid);
+        return;
+      }
+      recalculateCartRow(row);
       saveCart();
+      renderCheckoutModal();
     };
 
     // ================= CHECKOUT, DIRECCIÓN GUARDADA E IVA =================
@@ -1619,7 +2048,12 @@
             <strong style="color: var(--navy-deep);">${item.qty}× ${item.name}</strong>
             <small>Presentación: ${item.size} • ${item.finish}</small>
             <small>Tarifa ${item.tierName}: $${item.unitPrice}/pza${item.hasLogo ? ` + Matriz Logo ($${item.plateCharge}) [${item.fileName}]` : ""}</small>
-            <button type="button" class="link-remove" onclick="deleteCartRow(${item.uid})">Eliminar partida</button>
+            <div class="cart-row-controls">
+              <button type="button" class="mini-qty-btn" onclick="adjustCartRowQty(${item.uid}, -1)">−</button>
+              <span class="mini-qty-val">${item.qty} pzas</span>
+              <button type="button" class="mini-qty-btn" onclick="adjustCartRowQty(${item.uid}, 1)">+</button>
+              <button type="button" class="link-remove" onclick="deleteCartRow(${item.uid})">Eliminar</button>
+            </div>
           </div>
           <strong style="white-space: nowrap; color: var(--navy-deep);">$${item.totalPrice.toLocaleString("es-MX")} MXN</strong>
         </div>
@@ -1667,11 +2101,11 @@
       } catch (e) {}
     });
 
-    document.getElementById("deliveryMode").addEventListener("change", (e) => {
-      const showAddr = parseInt(e.target.value) > 0;
+    window.onDeliveryModeChange = function(val) {
+      const showAddr = parseInt(val) > 0;
       document.getElementById("shippingAddressBlock").style.display = showAddr ? "block" : "none";
       renderCheckoutModal();
-    });
+    };
 
     document.getElementById("invoiceToggle").addEventListener("change", () => {
       updateBankDetailsUI();
@@ -1697,8 +2131,8 @@
       const folio = "VC-" + Math.floor(100000 + Math.random() * 900000);
       const fecha = new Date().toLocaleDateString("es-MX", { year: "numeric", month: "long", day: "numeric" });
       const custName = document.getElementById("custName").value.trim() || "Cliente Corporativo";
-      const deliverySel = document.getElementById("deliveryMode");
-      const deliveryLabel = deliverySel.options[deliverySel.selectedIndex].text;
+      const deliveryLabel = document.querySelector("#cs-delivery .cs-label").textContent;
+      const deliveryVal = parseInt(document.getElementById("deliveryMode").value) || 0;
       const address = document.getElementById("custAddress").value.trim();
       const { subtotal, savings, shipping, requiresInvoice, iva, grandTotal } = computeFinancials();
 
@@ -1715,7 +2149,7 @@
       doc.text("VÉRTICE CORP — EQUIPAMIENTO EMPRESARIAL", 14, 18);
 
       doc.setFontSize(9);
-      doc.setTextColor(226, 185, 91);
+      doc.setTextColor(228, 189, 99);
       doc.text("COTIZACIÓN FORMAL Y ORDEN DE PRODUCCIÓN B2B (DEMO FORJA DTR)", 14, 26);
 
       doc.setTextColor(255, 255, 255);
@@ -1737,7 +2171,7 @@
       doc.text(deliveryLabel, 36, 55);
 
       let y = 62;
-      if (parseInt(deliverySel.value) > 0 && address) {
+      if (deliveryVal > 0 && address) {
         doc.setFont("helvetica", "bold");
         doc.text("Destino:", 14, y);
         doc.setFont("helvetica", "normal");
@@ -1749,17 +2183,18 @@
       if (requiresInvoice) {
         const rfc = document.getElementById("fiscalRfc").value.trim() || "Por confirmar";
         const razon = document.getElementById("fiscalName").value.trim() || custName;
+        const cfdi = document.getElementById("fiscalCfdi").value;
         doc.setFont("helvetica", "bold");
         doc.text("Facturación:", 14, y);
         doc.setFont("helvetica", "normal");
-        const fiscalLines = doc.splitTextToSize(`RFC: ${rfc} | Razón Social: ${razon}`, 154);
+        const fiscalLines = doc.splitTextToSize(`RFC: ${rfc} | Razón Social: ${razon} | ${cfdi}`, 154);
         doc.text(fiscalLines, 39, y);
         y += fiscalLines.length * 5 + 3;
       }
 
       // Encabezado de tabla Beige
       y += 4;
-      doc.setFillColor(239, 230, 216);
+      doc.setFillColor(236, 227, 211);
       doc.rect(14, y - 5, 182, 8, "F");
       doc.setFont("helvetica", "bold");
       doc.setFontSize(9.5);
@@ -1809,7 +2244,7 @@
         doc.text(subLines, 34, subY);
 
         y += rowHeight;
-        doc.setDrawColor(223, 211, 195);
+        doc.setDrawColor(221, 208, 188);
         doc.line(14, y - 2.5, 196, y - 2.5);
       });
 
@@ -1854,7 +2289,7 @@
 
       // Cuenta bancaria en PDF
       y += 14;
-      doc.setFillColor(245, 239, 230);
+      doc.setFillColor(244, 239, 230);
       doc.rect(14, y - 5, 182, 18, "F");
       doc.setFontSize(8.5);
       doc.setFont("helvetica", "bold");
@@ -1899,8 +2334,8 @@
       if (cart.length === 0) return;
 
       const custName = document.getElementById("custName").value.trim() || "Empresa Demo";
-      const deliverySel = document.getElementById("deliveryMode");
-      const deliveryLabel = deliverySel.options[deliverySel.selectedIndex].text;
+      const deliveryLabel = document.querySelector("#cs-delivery .cs-label").textContent;
+      const deliveryVal = parseInt(document.getElementById("deliveryMode").value) || 0;
       const address = document.getElementById("custAddress").value.trim();
       const { subtotal, savings, shipping, requiresInvoice, iva, grandTotal } = computeFinancials();
 
@@ -1908,7 +2343,7 @@
       msg += `_(Demo Configurador Empresarial por Forja DTR)_\n\n`;
       msg += `*Empresa:* ${custName}\n`;
       msg += `*Entrega:* ${deliveryLabel}\n`;
-      if (parseInt(deliverySel.value) > 0 && address) msg += `*Dirección:* ${address}\n`;
+      if (deliveryVal > 0 && address) msg += `*Dirección:* ${address}\n`;
       msg += `*Facturación:* ${requiresInvoice ? "Sí requiere factura CFDI (+16% IVA)" : "Nota estándar (Sin factura)"}\n\n`;
       msg += `*PARTIDAS CONFIGURADAS:*\n`;
 
@@ -1928,6 +2363,8 @@
       window.open(`https://wa.me/${TU_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     });
 
+    // Normalizar partidas previas guardadas en localStorage si existieran
+    cart.forEach(recalculateCartRow);
     renderCategoryPills();
     renderCatalog();
     updateFloatingBar();
