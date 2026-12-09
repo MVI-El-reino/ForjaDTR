@@ -439,6 +439,8 @@ function renderVisorCancion() {
 
   document.getElementById("visor-titulo").textContent = base.titulo;
   document.getElementById("visor-tono").textContent = `Tono: ${tono}`;
+  document.getElementById("print-titulo").textContent = base.titulo;
+  document.getElementById("print-tono").textContent = `Tono: ${tono}${base.tempo ? ` · ${base.tempo} BPM` : ""}`;
   document.getElementById("hoja-letra").innerHTML = procesarLetraHTML(letra);
   actualizarBotonSetlistVisor();
 }
@@ -637,7 +639,10 @@ function abrirModoShow() {
   }).filter(Boolean);
 
   const area = document.getElementById("show-scroll-area");
-  area.innerHTML = showLista.map((c, idx) => {
+  const WHATSAPP_FORJA = "522711700530
+  const msgDemo = encodeURIComponent("Hola Forja DTR, probé el demo de Repertorio Musical en Vivo y me interesa cotizar uno personalizado para mi proyecto.");
+
+  const tarjetasCanciones = showLista.map((c, idx) => {
     let puenteHTML = "";
     if (idx < showLista.length - 1) {
       const sig = showLista[idx + 1];
@@ -666,6 +671,26 @@ function abrirModoShow() {
       ${puenteHTML}
     `;
   }).join("");
+
+  const tarjetaCierreForja = `
+    <aside class="forja-cta-card">
+      <span class="forja-cta-badge">Forja DTR · Desarrollo Web</span>
+      <h3>¿Te gustaría esta app con tu propio logo y repertorio?</h3>
+      <p>
+        La entregamos configurada con los colores de tu banda, grupo versátil o ministerio, lista para abrirse desde cualquier celular o tablet sin pagar suscripciones mensuales.
+      </p>
+      <div class="forja-cta-actions">
+        <a href="https://wa.me/${WHATSAPP_FORJA}?text=${msgDemo}" target="_blank" rel="noopener" class="btn btn-accent" style="text-decoration:none;">
+          📲 Cotizar por WhatsApp
+        </a>
+        <a href="https://forjadtr.vercel.app" target="_blank" rel="noopener" class="btn" style="text-decoration:none;">
+          Ver más demos de Forja DTR
+        </a>
+      </div>
+    </aside>
+  `;
+
+  area.innerHTML = tarjetasCanciones + tarjetaCierreForja;
 
   document.getElementById("vista-show").classList.add("abierto");
   activarCancionShow(0);
@@ -797,6 +822,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("controles-catalogo").style.display = "flex";
     document.getElementById("controles-setlist").style.display = "none";
     renderListaIzquierda();
+  });
+
+  document.getElementById("btn-imprimir-pdf").addEventListener("click", () => {
+    if (!cancionSeleccionadaId) return;
+    window.print();
   });
 
   document.getElementById("tab-setlist").addEventListener("click", () => {
