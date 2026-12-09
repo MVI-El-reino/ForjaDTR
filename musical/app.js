@@ -104,10 +104,11 @@ Que aquel día te encon[F#m]tré`
 // ==========================================
 const STORAGE_KEY_SONGS = "forjadtr_demo_canciones_v1";
 const STORAGE_KEY_SETLIST = "forjadtr_demo_setlist_v1";
+const WHATSAPP_FORJA = "522710000000";
 
 let canciones = cargarCanciones();
 let setlist = cargarSetlist();
-let vistaActiva = "catalogo"; // "catalogo" | "setlist"
+let vistaActiva = "catalogo";
 let cancionSeleccionadaId = null;
 let pasosTransposicion = 0;
 let editandoId = null;
@@ -146,7 +147,6 @@ function cargarSetlist() {
     const raw = localStorage.getItem(STORAGE_KEY_SETLIST);
     if (raw) return JSON.parse(raw);
   } catch (_) {}
-  // Precargamos 2 canciones en distinto tono para demostrar el puente armónico al instante
   return [
     { id: 1, pasos: 0 },
     { id: 2, pasos: 0 }
@@ -317,11 +317,12 @@ function obtenerFragmento(cancion, q) {
 
 function renderListaIzquierda() {
   const ul = document.getElementById("lista-items");
+  if (!ul) return;
   ul.innerHTML = "";
 
   if (vistaActiva === "catalogo") {
-    const q = normalizar(document.getElementById("input-buscador").value);
-    const cat = document.getElementById("select-categoria").value;
+    const q = normalizar(document.getElementById("input-buscador")?.value);
+    const cat = document.getElementById("select-categoria")?.value || "todas";
 
     const filtradas = canciones.filter((c) => {
       const matchTxt = !q || normalizar(c.titulo).includes(q) || normalizar(c.letra).includes(q);
@@ -364,7 +365,6 @@ function renderListaIzquierda() {
       ul.appendChild(li);
     });
   } else {
-    // Vista Setlist
     if (setlist.length === 0) {
       ul.innerHTML = `<li class="estado-vacio">Tu setlist está vacío.<br>Agrega canciones desde el Repertorio para armar tu evento.</li>`;
       return;
@@ -439,8 +439,12 @@ function renderVisorCancion() {
 
   document.getElementById("visor-titulo").textContent = base.titulo;
   document.getElementById("visor-tono").textContent = `Tono: ${tono}`;
-  document.getElementById("print-titulo").textContent = base.titulo;
-  document.getElementById("print-tono").textContent = `Tono: ${tono}${base.tempo ? ` · ${base.tempo} BPM` : ""}`;
+
+  const printTitulo = document.getElementById("print-titulo");
+  const printTono = document.getElementById("print-tono");
+  if (printTitulo) printTitulo.textContent = base.titulo;
+  if (printTono) printTono.textContent = `Tono: ${tono}${base.tempo ? ` · ${base.tempo} BPM` : ""}`;
+
   document.getElementById("hoja-letra").innerHTML = procesarLetraHTML(letra);
   actualizarBotonSetlistVisor();
 }
@@ -466,8 +470,10 @@ function toggleEnSetlist(id) {
 }
 
 function actualizarContadoresSetlist() {
-  document.getElementById("count-setlist").textContent = setlist.length;
-  document.getElementById("badge-show-count").textContent = setlist.length;
+  const c1 = document.getElementById("count-setlist");
+  const c2 = document.getElementById("badge-show-count");
+  if (c1) c1.textContent = setlist.length;
+  if (c2) c2.textContent = setlist.length;
 }
 
 // ==========================================
@@ -507,18 +513,15 @@ function svgGuitarra(trastes) {
   const baseTraste = maxT > 4 ? minT : 1;
 
   let svg = `<svg width="96" height="104" viewBox="0 0 96 104" style="display:block; margin:0 auto;">`;
-  // Cejilla o indicador de traste
   if (baseTraste === 1) {
     svg += `<rect x="16" y="16" width="64" height="4" fill="#fbbf24" />`;
   } else {
     svg += `<text x="4" y="30" fill="#fbbf24" font-size="10" font-weight="bold">${baseTraste}fr</text>`;
   }
-  // Trastes horizontales
   for (let f = 0; f <= 4; f++) {
     const y = 18 + f * 18;
     svg += `<line x1="16" y1="${y}" x2="80" y2="${y}" stroke="#64748b" stroke-width="1.2" />`;
   }
-  // 6 cuerdas verticales + puntos
   for (let s = 0; s < 6; s++) {
     const x = 16 + s * 12.8;
     svg += `<line x1="${x}" y1="18" x2="${x}" y2="90" stroke="#94a3b8" stroke-width="1.2" />`;
@@ -638,8 +641,6 @@ function abrirModoShow() {
     };
   }).filter(Boolean);
 
-  const area = document.getElementById("show-scroll-area");
-  const WHATSAPP_FORJA = "522711700530
   const msgDemo = encodeURIComponent("Hola Forja DTR, probé el demo de Repertorio Musical en Vivo y me interesa cotizar uno personalizado para mi proyecto.");
 
   const tarjetasCanciones = showLista.map((c, idx) => {
@@ -690,6 +691,7 @@ function abrirModoShow() {
     </aside>
   `;
 
+  const area = document.getElementById("show-scroll-area");
   area.innerHTML = tarjetasCanciones + tarjetaCierreForja;
 
   document.getElementById("vista-show").classList.add("abierto");
@@ -810,12 +812,11 @@ document.addEventListener("DOMContentLoaded", () => {
   actualizarContadoresSetlist();
   renderListaIzquierda();
 
-  // En tablets/PC abrimos la primera canción de inmediato para lucir la interfaz
   if (window.innerWidth >= 820 && canciones.length > 0) {
     abrirCancion(canciones[0].id, 0);
   }
 
-  document.getElementById("tab-catalogo").addEventListener("click", () => {
+  document.getElementById("tab-catalogo")?.addEventListener("click", () => {
     vistaActiva = "catalogo";
     document.getElementById("tab-catalogo").classList.add("activo");
     document.getElementById("tab-setlist").classList.remove("activo");
@@ -824,12 +825,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderListaIzquierda();
   });
 
-  document.getElementById("btn-imprimir-pdf").addEventListener("click", () => {
-    if (!cancionSeleccionadaId) return;
-    window.print();
-  });
-
-  document.getElementById("tab-setlist").addEventListener("click", () => {
+  document.getElementById("tab-setlist")?.addEventListener("click", () => {
     vistaActiva = "setlist";
     document.getElementById("tab-setlist").classList.add("activo");
     document.getElementById("tab-catalogo").classList.remove("activo");
@@ -838,76 +834,87 @@ document.addEventListener("DOMContentLoaded", () => {
     renderListaIzquierda();
   });
 
-  document.getElementById("input-buscador").addEventListener("input", renderListaIzquierda);
-  document.getElementById("select-categoria").addEventListener("change", renderListaIzquierda);
+  document.getElementById("input-buscador")?.addEventListener("input", renderListaIzquierda);
+  document.getElementById("select-categoria")?.addEventListener("change", renderListaIzquierda);
 
-  document.getElementById("btn-volver-movil").addEventListener("click", () => {
+  document.getElementById("btn-volver-movil")?.addEventListener("click", () => {
     document.body.classList.remove("movil-viendo-cancion");
     cancionSeleccionadaId = null;
     renderListaIzquierda();
   });
 
-  document.getElementById("btn-tono-menos").addEventListener("click", () => {
+  document.getElementById("btn-tono-menos")?.addEventListener("click", () => {
     pasosTransposicion -= 1;
     const item = setlist.find((s) => s.id === cancionSeleccionadaId);
-    if (item) { item.pasos = pasosTransposicion; guardarSetlist(); }
+    if (item) {
+      item.pasos = pasosTransposicion;
+      guardarSetlist();
+    }
     renderVisorCancion();
   });
 
-  document.getElementById("btn-tono-mas").addEventListener("click", () => {
+  document.getElementById("btn-tono-mas")?.addEventListener("click", () => {
     pasosTransposicion += 1;
     const item = setlist.find((s) => s.id === cancionSeleccionadaId);
-    if (item) { item.pasos = pasosTransposicion; guardarSetlist(); }
+    if (item) {
+      item.pasos = pasosTransposicion;
+      guardarSetlist();
+    }
     renderVisorCancion();
   });
 
-  document.getElementById("btn-zoom-menos").addEventListener("click", () => {
+  document.getElementById("btn-zoom-menos")?.addEventListener("click", () => {
     escalaLetra = Math.max(0.8, Number((escalaLetra - 0.1).toFixed(1)));
     document.documentElement.style.setProperty("--escala-letra", escalaLetra);
     document.getElementById("txt-zoom").textContent = `${Math.round(escalaLetra * 100)}%`;
   });
 
-  document.getElementById("btn-zoom-mas").addEventListener("click", () => {
+  document.getElementById("btn-zoom-mas")?.addEventListener("click", () => {
     escalaLetra = Math.min(1.6, Number((escalaLetra + 0.1).toFixed(1)));
     document.documentElement.style.setProperty("--escala-letra", escalaLetra);
     document.getElementById("txt-zoom").textContent = `${Math.round(escalaLetra * 100)}%`;
   });
 
-  document.getElementById("btn-tema-hoja").addEventListener("click", (e) => {
+  document.getElementById("btn-imprimir-pdf")?.addEventListener("click", () => {
+    if (!cancionSeleccionadaId) return;
+    window.print();
+  });
+
+  document.getElementById("btn-tema-hoja")?.addEventListener("click", (e) => {
     const oscuro = document.body.classList.toggle("tema-oscuro-hoja");
     e.currentTarget.textContent = oscuro ? "🌙 Escenario" : "☀️ Día";
   });
 
-  document.getElementById("btn-toggle-setlist").addEventListener("click", () => {
+  document.getElementById("btn-toggle-setlist")?.addEventListener("click", () => {
     if (cancionSeleccionadaId) toggleEnSetlist(cancionSeleccionadaId);
   });
 
-  document.getElementById("btn-diccionario").addEventListener("click", abrirDiccionario);
-  document.getElementById("btn-cerrar-diccionario").addEventListener("click", () => {
+  document.getElementById("btn-diccionario")?.addEventListener("click", abrirDiccionario);
+  document.getElementById("btn-cerrar-diccionario")?.addEventListener("click", () => {
     document.getElementById("modal-diccionario").classList.remove("abierto");
   });
 
-  document.getElementById("btn-nueva-cancion").addEventListener("click", () => abrirEditor(null));
-  document.getElementById("btn-editar-actual").addEventListener("click", () => {
+  document.getElementById("btn-nueva-cancion")?.addEventListener("click", () => abrirEditor(null));
+  document.getElementById("btn-editar-actual")?.addEventListener("click", () => {
     const base = canciones.find((c) => c.id === cancionSeleccionadaId);
     if (base) abrirEditor(base);
   });
-  document.getElementById("btn-cerrar-editor").addEventListener("click", () => {
+  document.getElementById("btn-cerrar-editor")?.addEventListener("click", () => {
     document.getElementById("modal-editor").classList.remove("abierto");
   });
-  document.getElementById("btn-cancelar-editor").addEventListener("click", () => {
+  document.getElementById("btn-cancelar-editor")?.addEventListener("click", () => {
     document.getElementById("modal-editor").classList.remove("abierto");
   });
-  document.getElementById("btn-guardar-editor").addEventListener("click", guardarEdicion);
+  document.getElementById("btn-guardar-editor")?.addEventListener("click", guardarEdicion);
 
-  document.getElementById("btn-limpiar-setlist").addEventListener("click", () => {
+  document.getElementById("btn-limpiar-setlist")?.addEventListener("click", () => {
     setlist = [];
     guardarSetlist();
     renderListaIzquierda();
     actualizarBotonSetlistVisor();
   });
 
-  document.getElementById("btn-wa-setlist").addEventListener("click", () => {
+  document.getElementById("btn-wa-setlist")?.addEventListener("click", () => {
     if (setlist.length === 0) return;
     const lineas = setlist.map((item, i) => {
       const base = canciones.find((c) => c.id === item.id);
@@ -919,7 +926,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
   });
 
-  document.getElementById("btn-reset-demo").addEventListener("click", () => {
+  document.getElementById("btn-reset-demo")?.addEventListener("click", () => {
     localStorage.removeItem(STORAGE_KEY_SONGS);
     localStorage.removeItem(STORAGE_KEY_SETLIST);
     canciones = cargarCanciones();
@@ -930,13 +937,13 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Controles Modo Show
-  document.getElementById("btn-abrir-show").addEventListener("click", abrirModoShow);
-  document.getElementById("btn-salir-show").addEventListener("click", cerrarModoShow);
-  document.getElementById("btn-bpm-menos").addEventListener("click", () => establecerBpm(bpmActual - 2));
-  document.getElementById("btn-bpm-mas").addEventListener("click", () => establecerBpm(bpmActual + 2));
+  document.getElementById("btn-abrir-show")?.addEventListener("click", abrirModoShow);
+  document.getElementById("btn-salir-show")?.addEventListener("click", cerrarModoShow);
+  document.getElementById("btn-bpm-menos")?.addEventListener("click", () => establecerBpm(bpmActual - 2));
+  document.getElementById("btn-bpm-mas")?.addEventListener("click", () => establecerBpm(bpmActual + 2));
 
   let taps = [];
-  document.getElementById("btn-bpm-tap").addEventListener("click", () => {
+  document.getElementById("btn-bpm-tap")?.addEventListener("click", () => {
     const ahora = Date.now();
     if (taps.length && ahora - taps[taps.length - 1] > 2200) taps = [];
     taps.push(ahora);
@@ -948,26 +955,26 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  document.getElementById("btn-bpm-sonido").addEventListener("click", (e) => {
+  document.getElementById("btn-bpm-sonido")?.addEventListener("click", (e) => {
     sonidoMetroActivo = !sonidoMetroActivo;
     e.currentTarget.textContent = sonidoMetroActivo ? "🔊 Click" : "🔇 Click";
     if (sonidoMetroActivo) tocarClick(true);
   });
 
-  document.getElementById("btn-show-autoscroll").addEventListener("click", () => {
+  document.getElementById("btn-show-autoscroll")?.addEventListener("click", () => {
     if (autoScrollActivo) detenerAutoScroll();
     else iniciarAutoScroll();
   });
-  document.getElementById("btn-show-vel-menos").addEventListener("click", () => {
+  document.getElementById("btn-show-vel-menos")?.addEventListener("click", () => {
     autoScrollVel = Math.max(8, autoScrollVel - 4);
     document.getElementById("btn-show-autoscroll").textContent = `📜 ${autoScrollVel} px/s`;
   });
-  document.getElementById("btn-show-vel-mas").addEventListener("click", () => {
+  document.getElementById("btn-show-vel-mas")?.addEventListener("click", () => {
     autoScrollVel = Math.min(60, autoScrollVel + 4);
     document.getElementById("btn-show-autoscroll").textContent = `📜 ${autoScrollVel} px/s`;
   });
 
-  document.getElementById("show-scroll-area").addEventListener("scroll", (e) => {
+  document.getElementById("show-scroll-area")?.addEventListener("scroll", (e) => {
     const area = e.currentTarget;
     const linea = area.getBoundingClientRect().top + area.clientHeight * 0.32;
     const tarjetas = area.querySelectorAll(".show-song-card");
