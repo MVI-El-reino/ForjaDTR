@@ -3,24 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>La Brasa & Sazón | Demo Menú Digital por Forja DTR</title>
+  <title>Bistró & Brasa | Menú QR, Comandero y Punto de Venta — Demo Forja DTR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-page: #F4F4F6;
-      --bg-white: #FFFFFF;
-      --oxford: #27292E;
-      --carbon: #111215;
-      --forge-orange: #F97316;
-      --forge-orange-hover: #EA580C;
-      --steel-gray: #52525B;
-      --border-light: #E4E4E7;
-      --green-wa: #16A34A;
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      /* Paleta Gastronómica Ejecutiva: Obsidiana, Carbón, Hueso Cálido, Carmesí Brasa y Ámbar */
+      --obsidian: #090B10;
+      --charcoal: #121620;
+      --charcoal-elevated: #191F2C;
+      --charcoal-border: #283142;
+
+      --bone-bg: #F5F2EB;
+      --bone-surface: #FAF8F4;
+      --bone-card: #FFFFFF;
+      --bone-muted: #EAE4D7;
+      --bone-border: #D8CFC0;
+
+      --ember: #DC2626;
+      --ember-dark: #B91C1C;
+      --amber: #D97706;
+      --amber-bright: #F59E0B;
+
+      --ink-dark: #0F172A;
+      --ink-muted: #475569;
+      --ok-green: #15803D;
+      --ok-bg: #DCFCE7;
+
+      /* Barra Forja DTR */
+      --dtr-carbon: #111215;
+      --dtr-orange: #F97316;
+
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html {
+      font-size: 16px !important;
+      -webkit-text-size-adjust: 100% !important;
+      -moz-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
+      overflow-x: hidden;
     }
 
     * {
@@ -28,1047 +52,1821 @@
       padding: 0;
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      max-height: 999999px;
     }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--carbon);
+      font-size: 14.5px;
+      line-height: 1.5;
+      background-color: var(--bone-bg);
+      color: var(--ink-dark);
+      overflow-x: hidden;
       padding-bottom: 96px;
     }
 
-    h1, h2, h3 {
+    h1, h2, h3, h4, .tabular {
       font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* ================= BARRA DEMO FORJA DTR ================= */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      animation: fadeSlideUp 0.45s var(--ease-expo) forwards;
+    }
+
+    /* ================= BARRA SUPERIOR FORJA DTR ================= */
     .dtr-demo-bar {
-      background-color: var(--carbon);
-      color: var(--bg-white);
+      background-color: var(--dtr-carbon);
+      color: #FFFFFF;
       padding: 10px 16px;
-      font-size: 0.8rem;
+      font-size: 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       position: sticky;
       top: 0;
-      z-index: 1000;
-      border-bottom: 2px solid var(--forge-orange);
+      z-index: 1500;
+      border-bottom: 2px solid var(--dtr-orange);
     }
 
-    .dtr-demo-bar span {
+    .dtr-back-link {
       color: #D4D4D8;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      white-space: nowrap;
     }
 
-    .dtr-demo-bar strong {
-      color: var(--bg-white);
-    }
+    .dtr-back-link strong { color: #FFFFFF; }
 
     .dtr-quote-btn {
-      background-color: var(--forge-orange);
-      color: var(--bg-white);
+      background-color: var(--dtr-orange);
+      color: #FFFFFF;
       text-decoration: none;
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 6px;
       white-space: nowrap;
-      font-size: 0.78rem;
+      font-size: 12px;
     }
 
     /* ================= ENCABEZADO DEL RESTAURANTE ================= */
-    .restaurant-header {
-      background: linear-gradient(145deg, var(--oxford) 0%, var(--carbon) 100%);
-      color: var(--bg-white);
-      padding: 28px 20px 24px;
+    .rest-hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(220, 38, 38, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 12% 85%, rgba(217, 119, 6, 0.16) 0%, transparent 50%),
+        linear-gradient(155deg, var(--obsidian) 0%, var(--charcoal) 100%);
+      color: #FFFFFF;
+      padding: 26px 16px 30px;
+      border-bottom: 2px solid var(--ember);
     }
 
     .container {
-      max-width: 780px;
+      width: 100%;
+      max-width: 1180px;
       margin: 0 auto;
     }
 
-    .rest-top {
+    .hero-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
-    .rest-avatar {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
-      background-color: var(--forge-orange);
+    .rest-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rest-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--ember) 0%, #991B1B 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.8rem;
-      flex-shrink: 0;
-      box-shadow: 0 8px 18px rgba(249, 115, 22, 0.3);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: #FFFFFF;
     }
 
-    .rest-info h1 {
-      font-size: 1.45rem;
-      margin-bottom: 4px;
+    .rest-brand-text strong {
+      display: block;
+      font-size: 18px;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
     }
 
-    .rest-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.82rem;
-      color: #D4D4D8;
+    .rest-brand-text span {
+      font-size: 11.5px;
+      color: #FBBF24;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
     }
 
-    .status-open {
+    .btn-qr-tent {
+      background-color: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      color: #4ADE80;
-      font-weight: 600;
+      gap: 7px;
+      transition: background-color 0.2s ease;
     }
 
-    .status-open::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #4ADE80;
+    .btn-qr-tent:hover {
+      background-color: rgba(255, 255, 255, 0.16);
     }
 
-    /* Buscador */
-    .search-box {
-      position: relative;
-      margin-top: 14px;
+    .rest-hero h1 {
+      font-size: clamp(22px, 3.8vw, 31px);
+      font-weight: 800;
+      margin-bottom: 8px;
     }
 
-    .search-box input {
-      width: 100%;
-      padding: 12px 16px 12px 42px;
-      border-radius: var(--radius-md);
-      border: 1px solid #3F3F46;
-      background-color: rgba(255, 255, 255, 0.08);
-      color: var(--bg-white);
-      font-size: 16px; /* Evita auto-zoom en iPhone Safari */
-      outline: none;
+    .rest-hero h1 span {
+      color: var(--amber-bright);
     }
 
-    .search-box input::placeholder {
-      color: #A1A1AA;
+    .rest-hero p {
+      font-size: 14px;
+      color: #CBD5E1;
+      max-width: 720px;
     }
 
-    .search-box svg {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #A1A1AA;
-    }
-
-    /* ================= CATEGORÍAS ================= */
-    .categories-bar {
-      background-color: var(--bg-white);
-      border-bottom: 1px solid var(--border-light);
-      padding: 12px 16px;
+    /* ================= SELECTOR DE ESCALA (CHICO vs GRANDE) ================= */
+    .mode-bar-wrap {
+      background-color: var(--charcoal);
+      border-bottom: 1px solid var(--charcoal-border);
+      padding: 10px 16px;
       position: sticky;
-      top: 45px;
-      z-index: 900;
-      overflow-x: auto;
-      white-space: nowrap;
-      scrollbar-width: none;
+      top: 41px;
+      z-index: 1200;
+      box-shadow: 0 6px 20px rgba(9, 11, 16, 0.22);
     }
 
-    .categories-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-list {
-      max-width: 780px;
-      margin: 0 auto;
-      display: flex;
-      gap: 8px;
-    }
-
-    .cat-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border-light);
-      background-color: var(--bg-page);
-      color: var(--oxford);
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .cat-btn.active {
-      background-color: var(--forge-orange);
-      color: var(--bg-white);
-      border-color: var(--forge-orange);
-    }
-
-    /* ================= GRID DE PLATILLOS ================= */
-    .menu-section {
-      padding: 20px 16px;
-    }
-
-    .menu-grid {
+    .mode-tabs {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      max-width: 1180px;
+      margin: 0 auto;
     }
 
-    @media (max-width: 600px) {
-      .menu-grid {
+    @media (max-width: 680px) {
+      .mode-tabs {
         grid-template-columns: 1fr;
+        gap: 6px;
       }
     }
 
-    .item-card {
-      background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
+    .mode-tab {
+      background-color: var(--charcoal-elevated);
+      border: 1px solid var(--charcoal-border);
+      color: #CBD5E1;
+      border-radius: 9px;
+      padding: 9px 12px;
+      text-align: left;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: all 0.22s var(--ease-expo);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .item-card:active {
-      transform: scale(0.99);
+    .mode-tab strong {
+      display: block;
+      font-size: 13px;
+      color: #FFFFFF;
     }
 
-    .item-details {
+    .mode-tab small {
+      display: block;
+      font-size: 11px;
+      color: #94A3B8;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dark) 100%);
+      border-color: #FCA5A5;
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+    }
+
+    .mode-tab.active small {
+      color: #FEE2E2;
+    }
+
+    .mode-badge {
+      background-color: rgba(0, 0, 0, 0.32);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* ================= VISTAS PRINCIPALES ================= */
+    .view-panel {
+      display: none;
+      padding: 22px 16px;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* ================= VISTA 1: MENÚ QR & WHATSAPP ================= */
+    .menu-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      background-color: var(--bone-card);
+      border: 1px solid var(--bone-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .cat-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .cat-strip::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--bone-border);
+      background-color: var(--bone-surface);
+      color: var(--ink-dark);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .cat-pill.active {
+      background-color: var(--obsidian);
+      color: var(--amber-bright);
+      border-color: var(--obsidian);
+    }
+
+    .menu-search {
+      position: relative;
+      min-width: 220px;
+      flex: 1;
+      max-width: 310px;
+    }
+
+    @media (max-width: 640px) {
+      .menu-search { max-width: 100%; width: 100%; }
+    }
+
+    .menu-search input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: 8px;
+      border: 1px solid var(--bone-border);
+      background-color: var(--bone-surface);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .menu-search svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+    }
+
+    /* Cuadrícula simétrica de platillos */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+
+    .dish-card {
+      background-color: var(--bone-card);
+      border: 1px solid var(--bone-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 22px rgba(9, 11, 16, 0.05);
+      transition: transform 0.25s var(--ease-expo), box-shadow 0.25s var(--ease-expo);
+    }
+
+    .dish-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(9, 11, 16, 0.1);
+    }
+
+    .dish-card.sold-out {
+      opacity: 0.68;
+    }
+
+    .dish-visual {
+      height: 148px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.18) 0%, transparent 55%),
+        linear-gradient(145deg, var(--obsidian) 0%, var(--charcoal-elevated) 100%);
+      border-bottom: 2px solid var(--ember);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 14px;
+    }
+
+    .dish-badge {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background-color: rgba(220, 38, 38, 0.9);
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+
+    .dish-badge.agotado {
+      background-color: #334155;
+      color: #F8FAFC;
+    }
+
+    .dish-prep-time {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #E2E8F0;
+      background-color: rgba(0, 0, 0, 0.45);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .dish-body {
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       flex: 1;
+      gap: 14px;
     }
 
-    .item-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--forge-orange);
+    .dish-head {
+      min-height: 76px;
+    }
+
+    @media (max-width: 600px) {
+      .dish-head { min-height: auto; }
+    }
+
+    .dish-head h3 {
+      font-size: 17px;
+      color: var(--obsidian);
       margin-bottom: 4px;
     }
 
-    .item-details h3 {
-      font-size: 1.02rem;
-      margin-bottom: 6px;
-      color: var(--carbon);
+    .dish-head p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.42;
     }
 
-    .item-details p {
-      font-size: 0.84rem;
-      color: var(--steel-gray);
-      line-height: 1.4;
-      margin-bottom: 12px;
+    .modifier-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .item-bottom {
+    .mod-chip {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--bone-border);
+      background-color: var(--bone-surface);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mod-chip.selected {
+      background-color: var(--obsidian);
+      color: var(--amber-bright);
+      border-color: var(--obsidian);
+    }
+
+    .dish-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--bone-muted);
+      margin-top: auto;
     }
 
-    .item-price {
+    .dish-price {
+      font-size: 18px;
       font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--carbon);
+      color: var(--obsidian);
     }
 
-    .add-pill {
-      background-color: rgba(249, 115, 22, 0.12);
-      color: var(--forge-orange);
+    .btn-add-dish {
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dark) 100%);
+      color: #FFFFFF;
       font-weight: 700;
-      font-size: 0.82rem;
-      padding: 6px 12px;
-      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .item-emoji-box {
-      width: 76px;
-      height: 76px;
+    .btn-add-dish:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
+    }
+
+    .btn-add-dish:disabled {
+      background: #94A3B8;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ================= VISTA 2: COMANDERO & COCINA KDS ================= */
+    .pos-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .pos-split { grid-template-columns: 1fr; }
+    }
+
+    .panel-box {
+      background-color: var(--bone-card);
+      border: 1px solid var(--bone-border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(9, 11, 16, 0.04);
+    }
+
+    .panel-title-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--bone-muted);
+    }
+
+    .panel-title-bar h2 {
+      font-size: 18px;
+      color: var(--obsidian);
+    }
+
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .tables-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .table-tile {
       border-radius: 12px;
-      background-color: var(--bg-page);
+      padding: 14px;
+      border: 1.5px solid var(--bone-border);
+      background-color: var(--bone-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .table-tile.occupied {
+      background: linear-gradient(160deg, var(--obsidian) 0%, var(--charcoal-elevated) 100%);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .table-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .table-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .table-status-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--ok-bg);
+      color: var(--ok-green);
+    }
+
+    .table-tile.occupied .table-status-pill {
+      background-color: rgba(245, 158, 11, 0.2);
+      color: var(--amber-bright);
+    }
+
+    .table-info {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .table-tile.occupied .table-info {
+      color: #CBD5E1;
+    }
+
+    .table-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-tbl {
+      flex: 1;
+      padding: 7px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--bone-border);
+      background-color: #FFFFFF;
+      color: var(--obsidian);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-tbl.pay {
+      background-color: var(--ember);
+      border-color: var(--ember);
+      color: #FFFFFF;
+    }
+
+    /* Monitor de Comandas KDS */
+    .kds-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kds-ticket {
+      background-color: var(--bone-surface);
+      border: 1px solid var(--bone-border);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .kds-ticket.ready {
+      border-left-color: var(--ok-green);
+      background-color: #F4FBF7;
+    }
+
+    .kds-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .kds-items {
+      font-size: 13px;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
+      padding-left: 14px;
+    }
+
+    .kds-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-kds-step {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: none;
+      background-color: var(--obsidian);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= VISTA 3: CORTE DE CAJA, GASTOS Y MENÚ EN VIVO ================= */
+    .kpi-cash-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 860px) {
+      .kpi-cash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .kpi-cash-grid { grid-template-columns: 1fr; }
+    }
+
+    .cash-kpi {
+      background-color: var(--bone-card);
+      border: 1px solid var(--bone-border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .cash-kpi.highlight {
+      background: linear-gradient(145deg, var(--obsidian) 0%, var(--charcoal-elevated) 100%);
+      color: #FFFFFF;
+      border-color: var(--amber);
+    }
+
+    .cash-kpi small {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      opacity: 0.78;
+      margin-bottom: 4px;
+    }
+
+    .cash-kpi strong {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .admin-grid { grid-template-columns: 1fr; }
+    }
+
+    .admin-dish-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 2.3rem;
-      flex-shrink: 0;
-      align-self: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--bone-muted);
+      font-size: 13.5px;
     }
 
-    /* ================= BARRA FLOTANTE DEL CARRITO ================= */
-    .floating-cart {
+    .price-edit-input {
+      width: 78px;
+      padding: 6px 8px;
+      border: 1px solid var(--bone-border);
+      border-radius: 7px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .stock-toggle-btn {
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--bone-border);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stock-toggle-btn.in-stock {
+      background-color: var(--ok-bg);
+      color: var(--ok-green);
+      border-color: #86EFAC;
+    }
+
+    .stock-toggle-btn.out-stock {
+      background-color: #FEE2E2;
+      color: #B91C1C;
+      border-color: #FCA5A5;
+    }
+
+    /* ================= SELECTORES DIBUJADOS A MEDIDA ================= */
+    .custom-select {
+      position: relative;
+      width: 100%;
+      user-select: none;
+    }
+
+    .cs-trigger {
+      width: 100%;
+      padding: 9.5px 12px;
+      border: 1px solid var(--bone-border);
+      border-radius: 8px;
+      background-color: var(--bone-card);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .cs-menu {
+      background-color: var(--obsidian);
+      border: 1px solid var(--charcoal-border);
+      border-radius: 9px;
+      padding: 4px;
+      margin-top: 5px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .custom-select.open .cs-menu {
+      display: flex;
+    }
+
+    .cs-option {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: #E2E8F0;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .cs-option.active {
+      background-color: var(--ember);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--bone-border);
+      border-radius: 8px;
+      background-color: var(--bone-card);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .btn-solid-dark {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: none;
+      background-color: var(--obsidian);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    /* ================= BARRA FLOTANTE INFERIOR ================= */
+    .floating-order-bar {
       position: fixed;
-      bottom: 16px;
-      left: 16px;
-      right: 16px;
-      z-index: 950;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 1300;
       display: none;
     }
 
-    .floating-cart.visible {
+    .floating-order-bar.visible {
       display: block;
     }
 
-    .cart-trigger {
-      max-width: 780px;
+    .floating-order-btn {
+      max-width: 1180px;
       margin: 0 auto;
       width: 100%;
-      background-color: var(--carbon);
-      color: var(--bg-white);
-      border: 2px solid var(--forge-orange);
-      border-radius: 14px;
-      padding: 15px 20px;
+      background: linear-gradient(90deg, var(--ember) 0%, var(--ember-dark) 100%);
+      color: #FFFFFF;
+      border: 1.5px solid #FCA5A5;
+      border-radius: 13px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 14.5px;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(17, 18, 21, 0.35);
+      box-shadow: 0 12px 28px rgba(220, 38, 38, 0.38);
     }
 
-    .cart-count-badge {
-      background-color: var(--forge-orange);
-      color: var(--bg-white);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      margin-right: 8px;
-    }
-
-    /* ================= MODALES (PERSONALIZAR Y CARRITO) ================= */
+    /* ================= MODALES ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(17, 18, 21, 0.65);
-      z-index: 1100;
+      background-color: rgba(9, 11, 16, 0.74);
+      backdrop-filter: blur(4px);
+      z-index: 1700;
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
+      padding: 16px;
     }
 
     .modal-backdrop.open {
       display: flex;
     }
 
-    @media (min-width: 640px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 20px;
-      }
-    }
-
-    .modal-sheet {
-      background-color: var(--bg-white);
+    .modal-card {
+      background-color: var(--bone-surface);
+      border: 1px solid var(--bone-border);
+      border-radius: 16px;
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
       max-height: 90vh;
       overflow-y: auto;
-      border-radius: 20px 20px 0 0;
-      padding: 24px 20px;
-      animation: slideUp 0.22s ease;
+      padding: 22px;
+      animation: fadeSlideUp 0.3s var(--ease-expo) forwards;
     }
 
-    @media (min-width: 640px) {
-      .modal-sheet {
-        border-radius: 20px;
-      }
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .modal-header {
+    .modal-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 16px;
+      align-items: center;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .close-modal {
-      background: var(--bg-page);
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--oxford);
-    }
-
-    .option-group {
-      margin-bottom: 18px;
-    }
-
-    .option-group label.group-title {
-      display: block;
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 8px;
-      color: var(--oxford);
-    }
-
-    .extra-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .extra-row input {
-      accent-color: var(--forge-orange);
-      width: 18px;
-      height: 18px;
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 16px; /* Evita auto-zoom en iOS */
-      margin-top: 4px;
-    }
-
-    .qty-control {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      margin: 18px 0;
-    }
-
-    .qty-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border-light);
-      background-color: var(--bg-page);
-      font-size: 1.2rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-primary-full {
-      width: 100%;
-      padding: 14px;
-      background-color: var(--forge-orange);
-      color: var(--bg-white);
-      border: none;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    .btn-wa-full {
-      width: 100%;
-      padding: 15px;
-      background-color: var(--green-wa);
-      color: var(--bg-white);
-      border: none;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    /* Lista dentro del carrito */
-    .cart-item-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border-light);
-      gap: 10px;
-    }
-
-    .cart-item-info strong {
-      display: block;
-      font-size: 0.95rem;
-    }
-
-    .cart-item-info small {
-      display: block;
-      color: var(--steel-gray);
-      font-size: 0.8rem;
-    }
-
-    .remove-item {
-      color: #DC2626;
-      background: none;
-      border: none;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-
-    .delivery-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
       margin-bottom: 14px;
+      border-bottom: 1px solid var(--bone-border);
     }
 
-    .delivery-btn {
-      padding: 10px;
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      background: var(--bg-page);
-      font-weight: 600;
-      font-size: 0.86rem;
+    .btn-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--bone-border);
+      background-color: var(--bone-card);
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .delivery-btn.active {
-      border-color: var(--forge-orange);
-      background-color: rgba(249, 115, 22, 0.1);
-      color: var(--forge-orange);
-    }
-
-    .totals-box {
-      background-color: var(--bg-page);
-      padding: 14px;
-      border-radius: 12px;
-      margin: 16px 0;
-      font-size: 0.92rem;
-    }
-
-    .total-row {
+    .order-line {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 6px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--bone-muted);
+      gap: 10px;
+      font-size: 13.5px;
     }
 
-    .total-row.final {
-      font-weight: 800;
-      font-size: 1.1rem;
-      border-top: 1px solid var(--border-light);
-      padding-top: 8px;
-      margin-top: 8px;
-      margin-bottom: 0;
+    .qty-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .qty-mini button {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--bone-border);
+      background-color: #FFFFFF;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Display Acrílico QR de Mesa */
+    .qr-tent-preview {
+      background: linear-gradient(150deg, var(--obsidian) 0%, var(--charcoal-elevated) 100%);
+      color: #FFFFFF;
+      border: 2px solid var(--amber);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .qr-box-white {
+      background-color: #FFFFFF;
+      padding: 14px;
+      border-radius: 12px;
+      display: inline-block;
+      margin: 14px 0;
+    }
+
+    .toast-msg {
+      position: fixed;
+      top: 56px;
+      right: 16px;
+      background-color: var(--obsidian);
+      color: #FFFFFF;
+      border: 1.5px solid var(--amber);
+      padding: 10px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 1900;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR DE DEMO FORJA DTR -->
+  <!-- BARRA SUPERIOR FORJA DTR -->
   <div class="dtr-demo-bar">
-    <a href="index.html" style="color: #D4D4D8; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
-      <span>← Volver a <strong style="color: #FFFFFF;">Forja DTR</strong></span>
+    <a href="index.html" class="dtr-back-link">
+      ← Volver a <strong>Forja DTR</strong>
     </a>
-    <a href="#" id="dtrQuoteLink" class="dtr-quote-btn" target="_blank" rel="noopener noreferrer">Cotizar uno así →</a>
+    <a href="#" id="dtrRestQuoteLink" class="dtr-quote-btn" target="_blank" rel="noopener noreferrer">
+      Cotizar para mi restaurante →
+    </a>
   </div>
 
-  <!-- ENCABEZADO DEL NEGOCIO DEMO -->
-  <header class="restaurant-header">
+  <!-- TOAST -->
+  <div class="toast-msg" id="toastMsg">Actualizado</div>
+
+  <!-- HERO GASTRONÓMICO -->
+  <header class="rest-hero">
     <div class="container">
-      <div class="rest-top">
-        <div class="rest-avatar">🍔</div>
-        <div class="rest-info">
-          <h1>La Brasa & Sazón</h1>
-          <div class="rest-meta">
-            <span class="status-open">Abierto ahora</span>
-            <span>• 25-35 min</span>
-            <span>• Córdoba, Ver.</span>
+      <div class="hero-top">
+        <div class="rest-brand">
+          <div class="rest-emblem">B&amp;B</div>
+          <div class="rest-brand-text">
+            <strong>BISTRÓ &amp; BRASA</strong>
+            <span>Menú QR • Comandero • Punto de Venta</span>
           </div>
         </div>
+
+        <button type="button" class="btn-qr-tent" id="btnOpenQrTent">
+          📱 Ver Display QR de Mesa
+        </button>
       </div>
 
-      <div class="search-box">
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-        </svg>
-        <input type="text" id="searchInput" placeholder="Buscar hamburguesa, tacos, bebida..." />
-      </div>
+      <h1>Escala desde un <span>Menú QR por WhatsApp</span> hasta un <span>POS Completo</span></h1>
+      <p>
+        Cambia entre las 3 vistas inferiores para probar cómo opera en un negocio chico (pedidos directos al chat) o en un restaurante con meseros, monitor de cocina, corte de caja y registro de gastos.
+      </p>
     </div>
   </header>
 
-  <!-- BARRA DE CATEGORÍAS -->
-  <nav class="categories-bar">
-    <div class="cat-list" id="categoryList"></div>
-  </nav>
+  <!-- SELECTOR DE MODO OPERATIVO -->
+  <div class="mode-bar-wrap">
+    <div class="mode-tabs">
+      <button type="button" class="mode-tab active" data-mode="menu" onclick="switchRestMode('menu')">
+        <div>
+          <strong>01 · Menú QR &amp; WhatsApp</strong>
+          <small>Ideal negocios chicos y delivery</small>
+        </div>
+        <span class="mode-badge">Cliente</span>
+      </button>
 
-  <!-- LISTADO DE PLATILLOS -->
-  <main class="menu-section">
+      <button type="button" class="mode-tab" data-mode="pos" onclick="switchRestMode('pos')">
+        <div>
+          <strong>02 · Comandero &amp; Cocina</strong>
+          <small>Mesas en vivo y tickets KDS</small>
+        </div>
+        <span class="mode-badge" id="kdsBadgeCount">2 activas</span>
+      </button>
+
+      <button type="button" class="mode-tab" data-mode="admin" onclick="switchRestMode('admin')">
+        <div>
+          <strong>03 · Caja, Gastos y Menú</strong>
+          <small>Corte del día y precios en vivo</small>
+        </div>
+        <span class="mode-badge">Admin</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= VISTA 01: MENÚ QR & WHATSAPP ================= -->
+  <section class="view-panel active" id="panel-menu">
     <div class="container">
+      <div class="menu-controls">
+        <div class="cat-strip" id="menuCatStrip"></div>
+
+        <div class="menu-search">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" id="menuSearchInput" placeholder="Buscar platillo o bebida..." />
+        </div>
+      </div>
+
       <div class="menu-grid" id="menuGrid"></div>
     </div>
-  </main>
+  </section>
 
-  <!-- BOTÓN FLOTANTE DEL CARRITO -->
-  <div class="floating-cart" id="floatingCart">
-    <button class="cart-trigger" id="openCartBtn">
-      <span><span class="cart-count-badge" id="cartBadge">0</span> Ver mi pedido</span>
-      <span id="cartFloatingTotal">$0 MXN</span>
+  <!-- ================= VISTA 02: COMANDERO & COCINA KDS ================= -->
+  <section class="view-panel" id="panel-pos">
+    <div class="container pos-split">
+      <!-- Mapa de Mesas -->
+      <div class="panel-box">
+        <div class="panel-title-bar">
+          <h2>Comandero de Mesas en Salón</h2>
+          <span style="font-size: 12px; color: var(--ink-muted); font-weight: 600;">Toca una mesa para tomar orden o cobrar</span>
+        </div>
+        <div class="tables-grid" id="tablesGrid"></div>
+      </div>
+
+      <!-- Monitor de Comandas en Cocina (KDS) -->
+      <div class="panel-box">
+        <div class="panel-title-bar">
+          <h2>Tickets y Comandas en Cocina</h2>
+          <span style="font-size: 12px; color: var(--ember); font-weight: 700;">● Tiempo Real</span>
+        </div>
+        <div class="kds-list" id="kdsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISTA 03: CORTE DE CAJA, GASTOS Y MENÚ EN VIVO ================= -->
+  <section class="view-panel" id="panel-admin">
+    <div class="container">
+      <!-- KPIs de Corte de Caja -->
+      <div class="kpi-cash-grid">
+        <div class="cash-kpi">
+          <small>Fondo Inicial Caja</small>
+          <strong class="tabular">$1,500 MXN</strong>
+        </div>
+        <div class="cash-kpi">
+          <small>Ventas Cobradas Hoy</small>
+          <strong class="tabular" id="kpiTotalSales" style="color: var(--ok-green);">$0 MXN</strong>
+        </div>
+        <div class="cash-kpi">
+          <small>Gastos Registrados</small>
+          <strong class="tabular" id="kpiTotalExpenses" style="color: var(--ember);">-$0 MXN</strong>
+        </div>
+        <div class="cash-kpi highlight">
+          <small>Saldo Neto en Caja</small>
+          <strong class="tabular" id="kpiNetDrawer">$1,500 MXN</strong>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Editor de Menú en Vivo -->
+        <div class="panel-box">
+          <div class="panel-title-bar">
+            <h2>Menú Siempre Actualizado</h2>
+            <span style="font-size: 12px; color: var(--ink-muted);">Cambia precios o disponibilidad al instante</span>
+          </div>
+          <div id="adminMenuEditor"></div>
+        </div>
+
+        <!-- Registro de Gastos y Desglose de Corte -->
+        <div class="panel-box">
+          <div class="panel-title-bar">
+            <h2>Registro de Gastos Operativos</h2>
+            <span style="font-size: 12px; color: var(--ink-muted);">Descuenta directo del corte</span>
+          </div>
+
+          <form id="expenseForm" style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
+            <div class="custom-select" id="cs-exp-cat">
+              <input type="hidden" id="expCatVal" value="Insumos y Perecederos" />
+              <button type="button" class="cs-trigger" onclick="toggleCs('cs-exp-cat')">
+                <span class="cs-label">Categoría: Insumos y Perecederos</span>
+                <span>▾</span>
+              </button>
+              <div class="cs-menu">
+                <button type="button" class="cs-option active" onclick="pickCs('cs-exp-cat', 'Insumos y Perecederos', 'Categoría: Insumos y Perecederos')">Insumos y Perecederos</button>
+                <button type="button" class="cs-option" onclick="pickCs('cs-exp-cat', 'Gas, Hielo y Servicios', 'Categoría: Gas, Hielo y Servicios')">Gas, Hielo y Servicios</button>
+                <button type="button" class="cs-option" onclick="pickCs('cs-exp-cat', 'Turnos y Propina Staff', 'Categoría: Turnos y Propina Staff')">Turnos y Propina Staff</button>
+              </div>
+            </div>
+
+            <input type="text" id="expConcept" class="form-input" placeholder="Concepto (Ej. 3 bolsas de hielo y carbón)" required />
+            <input type="number" id="expAmount" class="form-input" placeholder="Monto en MXN (Ej. 240)" min="1" required />
+            <button type="submit" class="btn-solid-dark">+ Registrar Salida de Caja</button>
+          </form>
+
+          <div id="expensesList" style="font-size: 13px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARRA FLOTANTE DE PEDIDO (VISTA MENÚ) -->
+  <div class="floating-order-bar" id="floatingOrderBar">
+    <button type="button" class="floating-order-btn" id="btnOpenOrderModal">
+      <span id="floatOrderCount">Ver Mi Pedido (0)</span>
+      <span id="floatOrderTotal">$0 MXN</span>
     </button>
   </div>
 
-  <!-- MODAL 1: PERSONALIZAR PLATILLO -->
-  <div class="modal-backdrop" id="itemModal">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div>
-          <h3 id="modalItemTitle">Platillo</h3>
-          <p id="modalItemDesc" style="font-size: 0.85rem; color: var(--steel-gray); margin-top: 4px;"></p>
+  <!-- MODAL DE CONFIRMACIÓN DE PEDIDO (WHATSAPP O COCINA POS) -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 style="font-size: 18px;">Tu Pedido Actual</h3>
+        <button type="button" class="btn-x" onclick="closeModal('orderModal')">✕</button>
+      </div>
+
+      <div id="orderLinesContainer"></div>
+
+      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px;">
+        <div class="custom-select" id="cs-order-type">
+          <input type="hidden" id="orderTypeVal" value="Mesa 2" />
+          <button type="button" class="cs-trigger" onclick="toggleCs('cs-order-type')">
+            <span class="cs-label">Modalidad: Consumo en Mesa 2</span>
+            <span>▾</span>
+          </button>
+          <div class="cs-menu">
+            <button type="button" class="cs-option active" onclick="pickCs('cs-order-type', 'Mesa 2', 'Modalidad: Consumo en Mesa 2')">Consumo en Mesa 2</button>
+            <button type="button" class="cs-option" onclick="pickCs('cs-order-type', 'Mesa 4', 'Modalidad: Consumo en Mesa 4')">Consumo en Mesa 4</button>
+            <button type="button" class="cs-option" onclick="pickCs('cs-order-type', 'Para Llevar (Mostrador)', 'Modalidad: Para Llevar (Mostrador)')">Para Llevar (Mostrador)</button>
+            <button type="button" class="cs-option" onclick="pickCs('cs-order-type', 'Servicio a Domicilio', 'Modalidad: Servicio a Domicilio')">Servicio a Domicilio</button>
+          </div>
         </div>
-        <button class="close-modal" id="closeItemModal">✕</button>
+
+        <input type="text" id="orderCustomerName" class="form-input" placeholder="Tu nombre o referencia (Ej. Mesa 2 / Carlos)" />
       </div>
 
-      <div class="option-group" id="extrasContainer">
-        <label class="group-title">Agrega extras (Opcional)</label>
-        <div id="extrasList"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding: 14px 0; font-size: 17px; font-weight: 800;">
+        <span>Total del Pedido</span>
+        <span class="tabular" id="modalOrderTotal">$0 MXN</span>
       </div>
 
-      <div class="option-group">
-        <label class="group-title" for="itemNotes">Instrucciones para cocina</label>
-        <input type="text" id="itemNotes" class="form-input" placeholder="Ej. Sin cebolla, salsa aparte..." />
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button type="button" class="btn-solid-dark" style="background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);" id="btnOrderWhatsApp">
+          📲 Enviar Pedido por WhatsApp (Negocio Chico)
+        </button>
+        <button type="button" class="btn-solid-dark" style="background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dark) 100%);" id="btnOrderToPos">
+          🔥 Enviar Comanda a Cocina y Mesa (Restaurante POS)
+        </button>
       </div>
-
-      <div class="qty-control">
-        <button class="qty-btn" id="qtyMinus">−</button>
-        <strong id="qtyValue" style="font-size: 1.2rem;">1</strong>
-        <button class="qty-btn" id="qtyPlus">+</button>
-      </div>
-
-      <button class="btn-primary-full" id="confirmAddBtn">Agregar al pedido • $0 MXN</button>
     </div>
   </div>
 
-  <!-- MODAL 2: CARRITO Y ENVÍO A WHATSAPP -->
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3>Tu Pedido</h3>
-        <button class="close-modal" id="closeCartModal">✕</button>
+  <!-- MODAL DISPLAY QR DE MESA -->
+  <div class="modal-backdrop" id="qrTentModal">
+    <div class="modal-card" style="max-width: 360px;">
+      <div class="modal-top">
+        <h3 style="font-size: 16px;">Display Acrílico para Mesas</h3>
+        <button type="button" class="btn-x" onclick="closeModal('qrTentModal')">✕</button>
       </div>
 
-      <div id="cartItemsList"></div>
+      <div class="qr-tent-preview">
+        <strong style="color: var(--amber-bright); font-size: 15px; letter-spacing: 0.05em;">BISTRÓ &amp; BRASA</strong>
+        <p style="font-size: 12px; color: #CBD5E1; margin-top: 4px;">ESCANEA Y ORDENA DESDE TU CELULAR</p>
 
-      <div style="margin-top: 16px;">
-        <label class="group-title" style="display:block; font-weight:700; font-size:0.9rem; margin-bottom:8px;">¿Cómo recibes tu pedido?</label>
-        <div class="delivery-toggle">
-          <button type="button" class="delivery-btn active" data-type="domicilio">🛵 A Domicilio (+$35)</button>
-          <button type="button" class="delivery-btn" data-type="recoger">🏪 Recoger en Local</button>
+        <div class="qr-box-white">
+          <svg width="130" height="130" viewBox="0 0 100 100" fill="#090B10" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="26" height="26" fill="none" stroke="#090B10" stroke-width="5"/>
+            <rect x="15" y="15" width="12" height="12"/>
+            <rect x="66" y="8" width="26" height="26" fill="none" stroke="#090B10" stroke-width="5"/>
+            <rect x="73" y="15" width="12" height="12"/>
+            <rect x="8" y="66" width="26" height="26" fill="none" stroke="#090B10" stroke-width="5"/>
+            <rect x="15" y="73" width="12" height="12"/>
+            <rect x="42" y="10" width="8" height="8"/><rect x="52" y="18" width="8" height="8"/>
+            <rect x="42" y="34" width="16" height="8"/><rect x="12" y="44" width="14" height="8"/>
+            <rect x="34" y="48" width="10" height="14"/><rect x="52" y="46" width="12" height="8"/>
+            <rect x="72" y="44" width="18" height="8"/><rect x="44" y="68" width="10" height="10"/>
+            <rect x="64" y="64" width="14" height="14"/><rect x="82" y="78" width="10" height="14"/>
+          </svg>
+        </div>
+
+        <p style="font-size: 12px; color: #F8FAFC; font-weight: 600;">Sin descargar apps • Precios al día</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL COBRO DE MESA (POS) -->
+  <div class="modal-backdrop" id="payTableModal">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-top">
+        <h3 id="payModalTitle" style="font-size: 17px;">Cobrar Mesa</h3>
+        <button type="button" class="btn-x" onclick="closeModal('payTableModal')">✕</button>
+      </div>
+
+      <div id="payModalSummary" style="font-size: 13.5px; margin-bottom: 14px;"></div>
+
+      <div class="custom-select" id="cs-pay-method" style="margin-bottom: 14px;">
+        <input type="hidden" id="payMethodVal" value="Efectivo" />
+        <button type="button" class="cs-trigger" onclick="toggleCs('cs-pay-method')">
+          <span class="cs-label">Método de Pago: Efectivo</span>
+          <span>▾</span>
+        </button>
+        <div class="cs-menu">
+          <button type="button" class="cs-option active" onclick="pickCs('cs-pay-method', 'Efectivo', 'Método de Pago: Efectivo')">Efectivo (Suma a cajón)</button>
+          <button type="button" class="cs-option" onclick="pickCs('cs-pay-method', 'Tarjeta / Terminal', 'Método de Pago: Tarjeta / Terminal')">Tarjeta / Terminal Bancaria</button>
+          <button type="button" class="cs-option" onclick="pickCs('cs-pay-method', 'Transferencia SPEI', 'Método de Pago: Transferencia SPEI')">Transferencia SPEI</button>
         </div>
       </div>
 
-      <div class="option-group">
-        <label class="group-title" for="customerName">Tu Nombre</label>
-        <input type="text" id="customerName" class="form-input" placeholder="Ej. Carlos Mendoza" />
-      </div>
-
-      <div class="option-group" id="addressGroup">
-        <label class="group-title" for="customerAddress">Dirección de entrega y referencias</label>
-        <input type="text" id="customerAddress" class="form-input" placeholder="Calle, número, colonia y referencia" />
-      </div>
-
-      <div class="option-group">
-        <label class="group-title" for="paymentMethod">Método de pago</label>
-        <select id="paymentMethod" class="form-input">
-          <option value="Efectivo">Efectivo al recibir</option>
-          <option value="Transferencia">Transferencia bancaria</option>
-          <option value="Tarjeta en entrega">Terminal con tarjeta</option>
-        </select>
-      </div>
-
-      <div class="totals-box">
-        <div class="total-row">
-          <span>Subtotal</span>
-          <span id="summarySubtotal">$0 MXN</span>
-        </div>
-        <div class="total-row" id="shippingRow">
-          <span>Costo de envío</span>
-          <span>$35 MXN</span>
-        </div>
-        <div class="total-row final">
-          <span>Total a pagar</span>
-          <span id="summaryTotal">$0 MXN</span>
-        </div>
-      </div>
-
-      <button class="btn-wa-full" id="sendWhatsAppBtn">
-        Enviar Pedido por WhatsApp
+      <button type="button" class="btn-solid-dark" style="background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dark) 100%);" id="btnConfirmTablePay">
+        ✓ Cerrar Cuenta y Registrar en Corte
       </button>
     </div>
   </div>
 
   <script>
-    // CONFIGURA TU NÚMERO DE WHATSAPP AQUÍ (521 + 10 dígitos)
-    const TU_WHATSAPP = "5212710000000";
-    const SHIPPING_COST = 35;
+    const WA_PHONE = "5212711700530";
+    document.getElementById("dtrRestQuoteLink").href =
+      `https://wa.me/${WA_PHONE}?text=${encodeURIComponent("Hola Rodrigo, probé el demo gastronómico (Menú QR, Comandero y Punto de Venta) en Forja DTR y quiero cotizarlo para mi negocio.")}`;
 
-    // Enlace de la barra superior para que los dueños de negocio te coticen
-    document.getElementById("dtrQuoteLink").href =
-      `https://wa.me/${TU_WHATSAPP}?text=${encodeURIComponent("Hola Rodrigo, probé la demo del Menú Digital Express de Forja DTR y quiero cotizar uno para mi negocio.")}`;
-
-    // CATÁLOGO DE EJEMPLO
-    const MENU_ITEMS = [
+    // PLATILLOS DEL MENÚ
+    const DISHES = [
       {
         id: 1,
-        name: "Hamburguesa Clásica Forja",
-        category: "Hamburguesas",
-        price: 115,
-        badge: "Más pedida",
-        emoji: "🍔",
-        desc: "180g de carne sirloin al carbón, queso cheddar fundido, tocino crujiente, lechuga y aderezo de la casa.",
-        extras: [
-          { name: "Papas a la francesa", price: 35 },
-          { name: "Extra queso cheddar", price: 20 },
-          { name: "Doble carne", price: 55 }
-        ]
+        category: "Cortes & Burgers",
+        name: "Brasa Double Smash Burger",
+        desc: "Doble carne Angus sellada a la plancha, queso cheddar madurado, cebolla caramelizada y aderezo de la casa.",
+        price: 165,
+        prep: "12 min",
+        badge: "Más Pedido",
+        available: true,
+        modifiers: ["Término Medio", "Bien Cocida", "Extra Tocino (+$25)"],
+        svg: `<svg width="130" height="96" viewBox="0 0 130 96" fill="none">
+                <path d="M32 42C32 24 98 24 98 42H32Z" fill="#D97706" stroke="#FDE68A" stroke-width="1.5"/>
+                <rect x="28" y="45" width="74" height="8" rx="4" fill="#16A34A"/>
+                <rect x="26" y="54" width="78" height="10" rx="4" fill="#451A03" stroke="#F59E0B" stroke-width="1.2"/>
+                <path d="M32 67H98C98 76 32 76 32 67Z" fill="#B45309"/>
+              </svg>`
       },
       {
         id: 2,
-        name: "Orden de Tacos al Pastor (5 pzas)",
-        category: "Tacos",
-        price: 85,
+        category: "Especialidades",
+        name: "Costillas BBQ Ahumadas (400g)",
+        desc: "Costillar de cerdo glaseado en reducción de tamarindo y bourbon, acompañado de papas gajo especiadas.",
+        price: 245,
+        prep: "18 min",
         badge: "Especialidad",
-        emoji: "🌮",
-        desc: "Carne adobada al trompo con piña asada, cilantro, cebolla y salsas verde y roja de molcajete.",
-        extras: [
-          { name: "Con queso (Gringa)", price: 25 },
-          { name: "Orden de cebollitas", price: 15 }
-        ]
+        available: true,
+        modifiers: ["Salsa BBQ Clásica", "BBQ Habanero", "Sin Picante"],
+        svg: `<svg width="130" height="96" viewBox="0 0 130 96" fill="none">
+                <rect x="26" y="32" width="78" height="34" rx="10" fill="#7F1D1D" stroke="#FCA5A5" stroke-width="1.5"/>
+                <line x1="42" y1="28" x2="42" y2="70" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+                <line x1="65" y1="28" x2="65" y2="70" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+                <line x1="88" y1="28" x2="88" y2="70" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+              </svg>`
       },
       {
         id: 3,
-        name: "Alitas BBQ o Búfalo (10 pzas)",
-        category: "Snacks",
+        category: "Entradas",
+        name: "Boneless Búfalo & Ranch (300g)",
+        desc: "Trozos crujientes de pechuga bañados en salsa artesanal con bastones de apio y dip ranch.",
         price: 135,
-        badge: "",
-        emoji: "🍗",
-        desc: "Bañadas en tu salsa favorita, acompañadas de bastones de apio, zanahoria y aderezo ranch.",
-        extras: [
-          { name: "Aderezo Ranch extra", price: 15 },
-          { name: "Aros de cebolla", price: 40 }
-        ]
+        prep: "10 min",
+        badge: "Para Compartir",
+        available: true,
+        modifiers: ["Búfalo Media", "Mango Habanero", "Lemon Pepper"],
+        svg: `<svg width="130" height="96" viewBox="0 0 130 96" fill="none">
+                <circle cx="52" cy="48" r="14" fill="#EA580C" stroke="#FDBA74" stroke-width="1.5"/>
+                <circle cx="78" cy="44" r="13" fill="#D97706" stroke="#FDE68A" stroke-width="1.5"/>
+                <circle cx="66" cy="62" r="14" fill="#C2410C" stroke="#FDBA74" stroke-width="1.5"/>
+              </svg>`
       },
       {
         id: 4,
-        name: "Agua Fresca de Horchata (1 Litro)",
-        category: "Bebidas",
-        price: 42,
-        badge: "Natural",
-        emoji: "🥤",
-        desc: "Preparada al día con arroz natural, canela y un toque de vainilla.",
-        extras: []
+        category: "Cortes & Burgers",
+        name: "Arrachera Norteña a las Brasas",
+        desc: "280g de arrachera marinada con guacamole rústico, cebollitas cambray asadas y tortillas hechas a mano.",
+        price: 230,
+        prep: "16 min",
+        badge: "Corte Estrella",
+        available: true,
+        modifiers: ["Término 3/4", "Término Medio", "Bien Cocida"],
+        svg: `<svg width="130" height="96" viewBox="0 0 130 96" fill="none">
+                <ellipse cx="65" cy="50" rx="40" ry="20" fill="#451A03" stroke="#F59E0B" stroke-width="1.6"/>
+                <line x1="42" y1="38" x2="56" y2="62" stroke="#FDBA74" stroke-width="1.5"/>
+                <line x1="60" y1="36" x2="74" y2="64" stroke="#FDBA74" stroke-width="1.5"/>
+                <line x1="78" y1="38" x2="90" y2="60" stroke="#FDBA74" stroke-width="1.5"/>
+              </svg>`
       },
       {
         id: 5,
-        name: "Café Americano de Altura",
         category: "Bebidas",
-        price: 38,
-        badge: "Región",
-        emoji: "☕",
-        desc: "Grano 100% veracruzano recién molido, taza de 12 oz.",
-        extras: [
-          { name: "Leche deslactosada", price: 8 }
-        ]
+        name: "Limonada Mineral con Frutos Rojos",
+        desc: "Infusión natural de zarzamora y fresa con jugo de limón recién exprimido y agua mineral helada.",
+        price: 58,
+        prep: "4 min",
+        badge: "Fresca",
+        available: true,
+        modifiers: ["Natural", "Mineral", "Sin Azúcar"],
+        svg: `<svg width="130" height="96" viewBox="0 0 130 96" fill="none">
+                <polygon points="48,26 82,26 76,76 54,76" fill="#BE123C" stroke="#FECDD3" stroke-width="1.6"/>
+                <line x1="65" y1="16" x2="74" y2="54" stroke="#FDE68A" stroke-width="2.2"/>
+                <circle cx="82" cy="26" r="8" fill="#F59E0B"/>
+              </svg>`
       },
       {
         id: 6,
-        name: "Pay de Queso con Zarzamora",
-        category: "Postres",
-        price: 55,
-        badge: "",
-        emoji: "🍰",
-        desc: "Rebanada cremosa con base de galleta horneada y mermelada artesanal.",
-        extras: []
+        category: "Entradas",
+        name: "Papas Trufadas con Parmesano",
+        desc: "Corte francés crujiente con aceite de trufa blanca, queso parmesano reggiano y perejil fresco.",
+        price: 98,
+        prep: "9 min",
+        badge: "Entrada",
+        available: true,
+        modifiers: ["Porción Individual", "Para Compartir (+$45)"],
+        svg: `<svg width="130" height="96" viewBox="0 0 130 96" fill="none">
+                <rect x="46" y="24" width="6" height="36" rx="2" fill="#FBBF24"/>
+                <rect x="58" y="20" width="6" height="40" rx="2" fill="#F59E0B"/>
+                <rect x="70" y="22" width="6" height="38" rx="2" fill="#FBBF24"/>
+                <rect x="80" y="26" width="6" height="34" rx="2" fill="#D97706"/>
+                <path d="M42 46H88L82 76H48L42 46Z" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.4"/>
+              </svg>`
       }
     ];
 
+    // MESAS DEL SALÓN (POS)
+    let tables = [
+      { id: 1, name: "Mesa 1", seats: "4 pers.", status: "occupied", total: 330, items: ["2× Brasa Double Smash Burger"] },
+      { id: 2, name: "Mesa 2", seats: "2 pers.", status: "free", total: 0, items: [] },
+      { id: 3, name: "Mesa 3", seats: "6 pers.", status: "occupied", total: 538, items: ["2× Costillas BBQ Ahumadas", "1× Limonada Frutos Rojos"] },
+      { id: 4, name: "Mesa 4", seats: "4 pers.", status: "free", total: 0, items: [] },
+      { id: 5, name: "Terraza 5", seats: "4 pers.", status: "free", total: 0, items: [] },
+      { id: 6, name: "Barra 6", seats: "2 pers.", status: "free", total: 0, items: [] }
+    ];
+
+    // TICKETS DE COCINA (KDS)
+    let kdsTickets = [
+      { id: "CMD-104", origin: "Mesa 1", time: "Hace 4 min", status: "preparing", items: ["2× Brasa Double Smash Burger (Término Medio)"] },
+      { id: "CMD-105", origin: "Mesa 3", time: "Hace 2 min", status: "preparing", items: ["2× Costillas BBQ Ahumadas", "1× Limonada Mineral Frutos Rojos"] }
+    ];
+
+    // CORTE DE CAJA Y GASTOS
+    let initialCash = 1500;
+    let totalSales = 1280; // Ventas previas del turno
+    let expenses = [
+      { category: "Gas, Hielo y Servicios", concept: "3 bolsas de hielo cristal", amount: 135 }
+    ];
+
+    // ESTADO DEL CARRITO Y FILTROS
+    const selectedMods = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
     let activeCategory = "Todos";
-    let searchQuery = "";
-    let selectedItem = null;
-    let currentQty = 1;
-    let deliveryType = "domicilio";
+    let menuQuery = "";
+    let orderCart = [];
+    let activePayTableId = null;
 
-    // Cargar carrito desde localStorage con manejo seguro (Safari privado)
-    let cart = [];
-    try {
-      cart = JSON.parse(localStorage.getItem("dtr_demo_menu_cart")) || [];
-    } catch (e) {
-      cart = [];
+    function showToast(txt) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = txt;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2300);
     }
 
-    function saveCart() {
-      try {
-        localStorage.setItem("dtr_demo_menu_cart", JSON.stringify(cart));
-      } catch (e) {}
-      updateFloatingCart();
-    }
+    // SELECTORES DIBUJADOS
+    window.toggleCs = function(id) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.contains("open");
+      document.querySelectorAll(".custom-select.open").forEach(x => x.classList.remove("open"));
+      if (!isOpen) el.classList.add("open");
+    };
 
-    // Renderizar categorías
-    function renderCategories() {
-      const categories = ["Todos", ...new Set(MENU_ITEMS.map(i => i.category))];
-      const catList = document.getElementById("categoryList");
-      catList.innerHTML = categories.map(cat => `
-        <button class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">
-          ${cat}
-        </button>
+    window.pickCs = function(id, val, label) {
+      const el = document.getElementById(id);
+      el.querySelector("input").value = val;
+      el.querySelector(".cs-label").textContent = label;
+      el.querySelectorAll(".cs-option").forEach(o => o.classList.toggle("active", o.textContent.includes(val)));
+      el.classList.remove("open");
+    };
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".custom-select")) {
+        document.querySelectorAll(".custom-select.open").forEach(x => x.classList.remove("open"));
+      }
+    });
+
+    // CAMBIO DE MODO (01 MENU / 02 POS / 03 ADMIN)
+    window.switchRestMode = function(mode) {
+      document.querySelectorAll(".mode-tab").forEach(t => t.classList.toggle("active", t.dataset.mode === mode));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`panel-${mode}`).classList.add("active");
+    };
+
+    // ================= RENDER VISTA 01: MENÚ QR =================
+    function renderMenuCategories() {
+      const cats = ["Todos", ...new Set(DISHES.map(d => d.category))];
+      document.getElementById("menuCatStrip").innerHTML = cats.map(c => `
+        <button type="button" class="cat-pill ${c === activeCategory ? 'active' : ''}" onclick="setMenuCat('${c}')">${c}</button>
       `).join("");
     }
 
-    window.setCategory = function(cat) {
+    window.setMenuCat = function(cat) {
       activeCategory = cat;
-      renderCategories();
-      renderMenu();
+      renderMenuCategories();
+      renderMenuGrid();
     };
 
-    // Renderizar platillos
-    function renderMenu() {
-      const grid = document.getElementById("menuGrid");
-      const filtered = MENU_ITEMS.filter(item => {
-        const matchCat = activeCategory === "Todos" || item.category === activeCategory;
-        const matchText = item.name.toLowerCase().includes(searchQuery) || item.desc.toLowerCase().includes(searchQuery);
-        return matchCat && matchText;
+    document.getElementById("menuSearchInput").addEventListener("input", (e) => {
+      menuQuery = e.target.value.toLowerCase().trim();
+      renderMenuGrid();
+    });
+
+    function renderMenuGrid() {
+      const filtered = DISHES.filter(d => {
+        const matchC = activeCategory === "Todos" || d.category === activeCategory;
+        const matchQ = d.name.toLowerCase().includes(menuQuery) || d.desc.toLowerCase().includes(menuQuery);
+        return matchC && matchQ;
       });
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `<p style="color: var(--steel-gray); grid-column: 1/-1; text-align:center; padding: 32px 0;">No encontramos platillos con esa búsqueda.</p>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(item => `
-        <article class="item-card" onclick="openItemModal(${item.id})">
-          <div class="item-details">
-            <div>
-              ${item.badge ? `<span class="item-badge">${item.badge}</span>` : ""}
-              <h3>${item.name}</h3>
-              <p>${item.desc}</p>
+      document.getElementById("menuGrid").innerHTML = filtered.map(d => {
+        const mIdx = selectedMods[d.id] || 0;
+        return `
+          <article class="dish-card reveal ${!d.available ? 'sold-out' : ''}">
+            <div class="dish-visual">
+              <span class="dish-badge ${!d.available ? 'agotado' : ''}">${d.available ? d.badge : 'AGOTADO HOY'}</span>
+              <span class="dish-prep-time">⏱ ${d.prep}</span>
+              ${d.svg}
             </div>
-            <div class="item-bottom">
-              <span class="item-price">$${item.price} MXN</span>
-              <span class="add-pill">+ Agregar</span>
+
+            <div class="dish-body">
+              <div>
+                <div class="dish-head">
+                  <h3>${d.name}</h3>
+                  <p>${d.desc}</p>
+                </div>
+
+                <div class="modifier-group">
+                  ${d.modifiers.map((m, idx) => `
+                    <button type="button" class="mod-chip ${idx === mIdx ? 'selected' : ''}" onclick="pickDishMod(${d.id}, ${idx})">
+                      ${m}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="dish-footer">
+                <span class="dish-price tabular">$${d.price} MXN</span>
+                <button type="button" class="btn-add-dish" ${!d.available ? 'disabled' : ''} onclick="addDishToOrder(${d.id})">
+                  ${d.available ? '+ Agregar' : 'No disponible'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.pickDishMod = function(dishId, idx) {
+      selectedMods[dishId] = idx;
+      renderMenuGrid();
+    };
+
+    // PARTIDAS ACUMULABLES EN PEDIDO
+    window.addDishToOrder = function(dishId) {
+      const dish = DISHES.find(d => d.id === dishId);
+      if (!dish || !dish.available) return;
+      const modIdx = selectedMods[dishId] || 0;
+      const modLabel = dish.modifiers[modIdx];
+      const key = `${dishId}|${modIdx}`;
+
+      const existing = orderCart.find(i => i.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        orderCart.push({
+          key,
+          name: dish.name,
+          mod: modLabel,
+          price: dish.price,
+          qty: 1
+        });
+      }
+      updateFloatingOrder();
+      showToast(`✓ Agregado: ${dish.name}`);
+    };
+
+    function updateFloatingOrder() {
+      const bar = document.getElementById("floatingOrderBar");
+      const totalQty = orderCart.reduce((s, i) => s + i.qty, 0);
+      const totalAmt = orderCart.reduce((s, i) => s + (i.price * i.qty), 0);
+
+      if (totalQty > 0) {
+        bar.classList.add("visible");
+        document.getElementById("floatOrderCount").textContent = `Ver Mi Pedido (${totalQty})`;
+        document.getElementById("floatOrderTotal").textContent = `$${totalAmt.toLocaleString("es-MX")} MXN`;
+      } else {
+        bar.classList.remove("visible");
+      }
+    }
+
+    function renderOrderModal() {
+      const container = document.getElementById("orderLinesContainer");
+      const totalAmt = orderCart.reduce((s, i) => s + (i.price * i.qty), 0);
+
+      container.innerHTML = orderCart.map((item, idx) => `
+        <div class="order-line">
+          <div>
+            <strong>${item.qty}× ${item.name}</strong>
+            <div style="font-size: 12px; color: var(--ink-muted);">${item.mod} ($${item.price} c/u)</div>
+            <div class="qty-mini">
+              <button type="button" onclick="stepOrderQty(${idx}, -1)">−</button>
+              <span style="font-weight:700; min-width:20px; text-align:center;">${item.qty}</span>
+              <button type="button" onclick="stepOrderQty(${idx}, 1)">+</button>
             </div>
           </div>
-          <div class="item-emoji-box">${item.emoji}</div>
-        </article>
+          <strong class="tabular">$${(item.price * item.qty).toLocaleString("es-MX")} MXN</strong>
+        </div>
+      `).join("");
+
+      document.getElementById("modalOrderTotal").textContent = `$${totalAmt.toLocaleString("es-MX")} MXN`;
+    }
+
+    window.stepOrderQty = function(idx, delta) {
+      orderCart[idx].qty += delta;
+      if (orderCart[idx].qty <= 0) orderCart.splice(idx, 1);
+      updateFloatingOrder();
+      if (orderCart.length === 0) {
+        closeModal("orderModal");
+      } else {
+        renderOrderModal();
+      }
+    };
+
+    document.getElementById("btnOpenOrderModal").addEventListener("click", () => {
+      renderOrderModal();
+      document.getElementById("orderModal").classList.add("open");
+    });
+
+    // ENVÍO A WHATSAPP (NEGOCIO CHICO)
+    document.getElementById("btnOrderWhatsApp").addEventListener("click", () => {
+      if (orderCart.length === 0) return;
+      const mode = document.getElementById("orderTypeVal").value;
+      const cust = document.getElementById("orderCustomerName").value.trim() || "Cliente";
+      const totalAmt = orderCart.reduce((s, i) => s + (i.price * i.qty), 0);
+
+      let msg = `*NUEVO PEDIDO — BISTRÓ & BRASA*\n`;
+      msg += `*Modalidad:* ${mode}\n`;
+      msg += `*Cliente:* ${cust}\n\n`;
+      orderCart.forEach(i => {
+        msg += `• *${i.qty}× ${i.name}* (${i.mod}) — $${i.price * i.qty} MXN\n`;
+      });
+      msg += `\n*TOTAL A PAGAR: $${totalAmt.toLocaleString("es-MX")} MXN*`;
+
+      window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    // ENVÍO A COCINA KDS Y MESA POS (RESTAURANTE GRANDE)
+    document.getElementById("btnOrderToPos").addEventListener("click", () => {
+      if (orderCart.length === 0) return;
+      const mode = document.getElementById("orderTypeVal").value;
+      const totalAmt = orderCart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const formattedItems = orderCart.map(i => `${i.qty}× ${i.name} (${i.mod})`);
+
+      // Registrar en KDS
+      kdsTickets.unshift({
+        id: "CMD-" + Math.floor(106 + Math.random() * 890),
+        origin: mode,
+        time: "Recién llegada",
+        status: "preparing",
+        items: formattedItems
+      });
+
+      // Si eligió Mesa 2 o Mesa 4, ocupar mesa
+      const targetTable = tables.find(t => t.name === mode);
+      if (targetTable) {
+        targetTable.status = "occupied";
+        targetTable.total += totalAmt;
+        targetTable.items.push(...formattedItems);
+      }
+
+      orderCart = [];
+      updateFloatingOrder();
+      closeModal("orderModal");
+      renderPosAndKds();
+      switchRestMode("pos");
+      showToast(`🔥 Comanda enviada a Cocina (${mode})`);
+    });
+
+    // ================= RENDER VISTA 02: COMANDERO & COCINA =================
+    function renderPosAndKds() {
+      document.getElementById("tablesGrid").innerHTML = tables.map(t => `
+        <div class="table-tile ${t.status === 'occupied' ? 'occupied' : ''}">
+          <div class="table-top">
+            <span class="table-num">${t.name}</span>
+            <span class="table-status-pill">${t.status === 'occupied' ? 'Ocupada' : 'Libre'}</span>
+          </div>
+          <div class="table-info">
+            ${t.status === 'occupied'
+              ? `<strong class="tabular" style="font-size:15px; color:#FBBF24;">$${t.total} MXN</strong><br/>${t.items.length} partida(s)`
+              : `Capacidad: ${t.seats}<br/>Lista para asignar`}
+          </div>
+          <div class="table-actions">
+            <button type="button" class="btn-tbl" onclick="quickOrderTable(${t.id})">+ Orden</button>
+            ${t.status === 'occupied' ? `<button type="button" class="btn-tbl pay" onclick="openPayTable(${t.id})">Cobrar</button>` : ''}
+          </div>
+        </div>
+      `).join("");
+
+      const activeCount = kdsTickets.filter(k => k.status === "preparing").length;
+      document.getElementById("kdsBadgeCount").textContent = `${activeCount} activas`;
+
+      document.getElementById("kdsList").innerHTML = kdsTickets.map((k, idx) => `
+        <div class="kds-ticket ${k.status === 'ready' ? 'ready' : ''}">
+          <div class="kds-head">
+            <strong>${k.id} · ${k.origin}</strong>
+            <span style="font-size:12px; color: var(--ink-muted);">${k.time}</span>
+          </div>
+          <ul class="kds-items">
+            ${k.items.map(line => `<li>${line}</li>`).join("")}
+          </ul>
+          <div class="kds-footer">
+            <span style="font-size:12px; font-weight:700; color: ${k.status === 'ready' ? 'var(--ok-green)' : 'var(--amber)'};">
+              ${k.status === 'ready' ? '✓ Listo para servir' : '● En preparación'}
+            </span>
+            ${k.status === 'preparing' ? `<button type="button" class="btn-kds-step" onclick="markKdsReady(${idx})">Marcar Listo ✓</button>` : ''}
+          </div>
+        </div>
       `).join("");
     }
 
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value.toLowerCase().trim();
-      renderMenu();
-    });
-
-    // Modal de platillo
-    window.openItemModal = function(id) {
-      selectedItem = MENU_ITEMS.find(i => i.id === id);
-      currentQty = 1;
-      document.getElementById("modalItemTitle").textContent = selectedItem.name;
-      document.getElementById("modalItemDesc").textContent = selectedItem.desc;
-      document.getElementById("itemNotes").value = "";
-      document.getElementById("qtyValue").textContent = currentQty;
-
-      const extrasContainer = document.getElementById("extrasContainer");
-      const extrasList = document.getElementById("extrasList");
-
-      if (selectedItem.extras && selectedItem.extras.length > 0) {
-        extrasContainer.style.display = "block";
-        extrasList.innerHTML = selectedItem.extras.map((ex, idx) => `
-          <label class="extra-row">
-            <span>${ex.name} (+$${ex.price})</span>
-            <input type="checkbox" value="${idx}" onchange="updateModalPrice()" />
-          </label>
-        `).join("");
-      } else {
-        extrasContainer.style.display = "none";
-        extrasList.innerHTML = "";
-      }
-
-      updateModalPrice();
-      document.getElementById("itemModal").classList.add("open");
+    window.quickOrderTable = function(tableId) {
+      const t = tables.find(x => x.id === tableId);
+      if (!t) return;
+      pickCs("cs-order-type", t.name, `Modalidad: Consumo en ${t.name}`);
+      switchRestMode("menu");
+      showToast(`Selecciona platillos para ${t.name}`);
     };
 
-    function getSelectedExtras() {
-      const checked = document.querySelectorAll("#extrasList input:checked");
-      return Array.from(checked).map(cb => selectedItem.extras[parseInt(cb.value)]);
-    }
-
-    window.updateModalPrice = function() {
-      const extrasTotal = getSelectedExtras().reduce((sum, ex) => sum + ex.price, 0);
-      const total = (selectedItem.price + extrasTotal) * currentQty;
-      document.getElementById("confirmAddBtn").textContent = `Agregar al pedido • $${total} MXN`;
+    window.markKdsReady = function(idx) {
+      kdsTickets[idx].status = "ready";
+      renderPosAndKds();
+      showToast(`✓ Comanda ${kdsTickets[idx].id} lista`);
     };
 
-    document.getElementById("qtyMinus").addEventListener("click", () => {
-      if (currentQty > 1) {
-        currentQty--;
-        document.getElementById("qtyValue").textContent = currentQty;
-        updateModalPrice();
-      }
+    window.openPayTable = function(tableId) {
+      const t = tables.find(x => x.id === tableId);
+      if (!t || t.status !== "occupied") return;
+      activePayTableId = tableId;
+      document.getElementById("payModalTitle").textContent = `Cobrar Cuenta · ${t.name}`;
+      document.getElementById("payModalSummary").innerHTML = `
+        <div style="background: var(--bone-card); padding: 12px; border-radius: 9px; border: 1px solid var(--bone-border);">
+          <div style="margin-bottom: 6px;">${t.items.join("<br/>")}</div>
+          <strong style="font-size: 16px;">Total a Cobrar: $${t.total.toLocaleString("es-MX")} MXN</strong>
+        </div>
+      `;
+      document.getElementById("payTableModal").classList.add("open");
+    };
+
+    document.getElementById("btnConfirmTablePay").addEventListener("click", () => {
+      const t = tables.find(x => x.id === activePayTableId);
+      if (!t) return;
+      const method = document.getElementById("payMethodVal").value;
+      totalSales += t.total;
+      t.status = "free";
+      t.total = 0;
+      t.items = [];
+      closeModal("payTableModal");
+      renderPosAndKds();
+      renderAdminPanel();
+      showToast(`✓ Cobro registrado (${method}) en Corte de Caja`);
     });
 
-    document.getElementById("qtyPlus").addEventListener("click", () => {
-      currentQty++;
-      document.getElementById("qtyValue").textContent = currentQty;
-      updateModalPrice();
-    });
+    // ================= RENDER VISTA 03: CAJA, GASTOS Y MENÚ EN VIVO =================
+    function renderAdminPanel() {
+      const expSum = expenses.reduce((s, e) => s + e.amount, 0);
+      const netCash = initialCash + totalSales - expSum;
 
-    document.getElementById("closeItemModal").addEventListener("click", () => {
-      document.getElementById("itemModal").classList.remove("open");
-    });
+      document.getElementById("kpiTotalSales").textContent = `$${totalSales.toLocaleString("es-MX")} MXN`;
+      document.getElementById("kpiTotalExpenses").textContent = `-$${expSum.toLocaleString("es-MX")} MXN`;
+      document.getElementById("kpiNetDrawer").textContent = `$${netCash.toLocaleString("es-MX")} MXN`;
 
-    document.getElementById("confirmAddBtn").addEventListener("click", () => {
-      const extras = getSelectedExtras();
-      const extrasTotal = extras.reduce((sum, ex) => sum + ex.price, 0);
-      const unitPrice = selectedItem.price + extrasTotal;
-
-      cart.push({
-        uid: Date.now(),
-        name: selectedItem.name,
-        qty: currentQty,
-        unitPrice,
-        totalPrice: unitPrice * currentQty,
-        extras: extras.map(e => e.name),
-        notes: document.getElementById("itemNotes").value.trim()
-      });
-
-      saveCart();
-      document.getElementById("itemModal").classList.remove("open");
-    });
-
-    // Carrito flotante y Modal de Checkout
-    function updateFloatingCart() {
-      const floatingCart = document.getElementById("floatingCart");
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      const subtotal = cart.reduce((sum, item) => sum + item.totalPrice, 0);
-
-      if (totalItems > 0) {
-        floatingCart.classList.add("visible");
-        document.getElementById("cartBadge").textContent = totalItems;
-        document.getElementById("cartFloatingTotal").textContent = `$${subtotal} MXN`;
-      } else {
-        floatingCart.classList.remove("visible");
-      }
-    }
-
-    document.getElementById("openCartBtn").addEventListener("click", () => {
-      renderCartModal();
-      document.getElementById("cartModal").classList.add("open");
-    });
-
-    document.getElementById("closeCartModal").addEventListener("click", () => {
-      document.getElementById("cartModal").classList.remove("open");
-    });
-
-    function renderCartModal() {
-      const list = document.getElementById("cartItemsList");
-      if (cart.length === 0) {
-        list.innerHTML = `<p style="color: var(--steel-gray); text-align:center; padding: 20px 0;">Tu carrito está vacío.</p>`;
-      } else {
-        list.innerHTML = cart.map(item => `
-          <div class="cart-item-row">
-            <div class="cart-item-info">
-              <strong>${item.qty}x ${item.name}</strong>
-              ${item.extras.length ? `<small>Extras: ${item.extras.join(", ")}</small>` : ""}
-              ${item.notes ? `<small>Nota: "${item.notes}"</small>` : ""}
-              <button class="remove-item" onclick="removeCartItem(${item.uid})">Eliminar</button>
-            </div>
-            <strong>$${item.totalPrice} MXN</strong>
+      document.getElementById("adminMenuEditor").innerHTML = DISHES.map(d => `
+        <div class="admin-dish-row">
+          <div style="flex:1;">
+            <strong>${d.name}</strong>
+            <div style="font-size:11.5px; color: var(--ink-muted);">${d.category}</div>
           </div>
-        `).join("");
-      }
-      updateTotals();
+          <input type="number" class="price-edit-input" value="${d.price}" onchange="updateDishPrice(${d.id}, this.value)" />
+          <button type="button" class="stock-toggle-btn ${d.available ? 'in-stock' : 'out-stock'}" onclick="toggleDishStock(${d.id})">
+            ${d.available ? 'Disponible' : 'Agotado'}
+          </button>
+        </div>
+      `).join("");
+
+      document.getElementById("expensesList").innerHTML = expenses.map(e => `
+        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--bone-muted);">
+          <div>
+            <strong>${e.concept}</strong>
+            <div style="font-size:11.5px; color: var(--ink-muted);">${e.category}</div>
+          </div>
+          <strong style="color: var(--ember);">-$${e.amount} MXN</strong>
+        </div>
+      `).join("");
     }
 
-    window.removeCartItem = function(uid) {
-      cart = cart.filter(i => i.uid !== uid);
-      saveCart();
-      if (cart.length === 0) {
-        document.getElementById("cartModal").classList.remove("open");
-      } else {
-        renderCartModal();
-      }
+    window.updateDishPrice = function(id, newPrice) {
+      const d = DISHES.find(x => x.id === id);
+      if (!d) return;
+      d.price = Math.max(1, parseInt(newPrice) || d.price);
+      renderMenuGrid();
+      showToast(`✓ Precio actualizado: ${d.name} ($${d.price})`);
     };
 
-    document.querySelectorAll(".delivery-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".delivery-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        deliveryType = btn.dataset.type;
-        document.getElementById("addressGroup").style.display = deliveryType === "domicilio" ? "block" : "none";
-        document.getElementById("shippingRow").style.display = deliveryType === "domicilio" ? "flex" : "none";
-        updateTotals();
-      });
+    window.toggleDishStock = function(id) {
+      const d = DISHES.find(x => x.id === id);
+      if (!d) return;
+      d.available = !d.available;
+      renderAdminPanel();
+      renderMenuGrid();
+      showToast(d.available ? `✓ ${d.name} activado en menú` : `● ${d.name} marcado como Agotado`);
+    };
+
+    document.getElementById("expenseForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const category = document.getElementById("expCatVal").value;
+      const concept = document.getElementById("expConcept").value.trim();
+      const amount = parseInt(document.getElementById("expAmount").value) || 0;
+      if (!concept || amount <= 0) return;
+
+      expenses.unshift({ category, concept, amount });
+      e.target.reset();
+      renderAdminPanel();
+      showToast(`✓ Gasto registrado (-$${amount} MXN)`);
     });
 
-    function updateTotals() {
-      const subtotal = cart.reduce((sum, item) => sum + item.totalPrice, 0);
-      const shipping = (deliveryType === "domicilio" && subtotal > 0) ? SHIPPING_COST : 0;
-      const total = subtotal + shipping;
+    // MODALES GENERALES
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.remove("open");
+    };
 
-      document.getElementById("summarySubtotal").textContent = `$${subtotal} MXN`;
-      document.getElementById("summaryTotal").textContent = `$${total} MXN`;
-    }
-
-    // Generar mensaje formateado a WhatsApp
-    document.getElementById("sendWhatsAppBtn").addEventListener("click", () => {
-      if (cart.length === 0) return;
-
-      const name = document.getElementById("customerName").value.trim() || "Cliente Demo";
-      const address = document.getElementById("customerAddress").value.trim() || "Por confirmar";
-      const payment = document.getElementById("paymentMethod").value;
-
-      const subtotal = cart.reduce((sum, item) => sum + item.totalPrice, 0);
-      const shipping = deliveryType === "domicilio" ? SHIPPING_COST : 0;
-      const total = subtotal + shipping;
-
-      let msg = `*NUEVO PEDIDO — LA BRASA & SAZÓN*\n`;
-      msg += `_(Demo Menú Digital por Forja DTR)_\n\n`;
-      msg += `*Cliente:* ${name}\n`;
-      msg += `*Modalidad:* ${deliveryType === "domicilio" ? "🛵 Envío a domicilio" : "🏪 Recoger en sucursal"}\n`;
-      if (deliveryType === "domicilio") {
-        msg += `*Dirección:* ${address}\n`;
-      }
-      msg += `*Pago:* ${payment}\n\n`;
-      msg += `*DETALLE DEL PEDIDO:*\n`;
-
-      cart.forEach(item => {
-        msg += `• ${item.qty}x ${item.name} — $${item.totalPrice} MXN\n`;
-        if (item.extras.length) msg += `   _Extras: ${item.extras.join(", ")}_\n`;
-        if (item.notes) msg += `   _Nota: ${item.notes}_\n`;
-      });
-
-      msg += `\n*Subtotal:* $${subtotal} MXN\n`;
-      if (shipping > 0) msg += `*Envío:* $${shipping} MXN\n`;
-      msg += `*TOTAL A PAGAR: $${total} MXN*`;
-
-      const url = `https://wa.me/${TU_WHATSAPP}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+    document.getElementById("btnOpenQrTent").addEventListener("click", () => {
+      document.getElementById("qrTentModal").classList.add("open");
     });
 
-    // Inicializar
-    renderCategories();
-    renderMenu();
-    updateFloatingCart();
+    // INICIALIZACIÓN
+    renderMenuCategories();
+    renderMenuGrid();
+    renderPosAndKds();
+    renderAdminPanel();
   </script>
 </body>
 </html>
