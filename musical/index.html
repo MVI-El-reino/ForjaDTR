@@ -738,12 +738,67 @@
 </head>
 <body>
 
-  <div class="forja-topbar">
-    <a href="../index.html" class="forja-back">← Volver a Forja DTR</a>
-    <a href="https://wa.me/522711700530?text=Hola%20Forja%20DTR,%20prob%C3%A9%20la%20demo%20de%20Repertorio%20Pro%20y%20quiero%20cotizar%20un%20sistema%20as%C3%AD." target="_blank" rel="noopener" class="forja-cta-top">
-      Cotizar sistema así →
-    </a>
-  </div>
+  <style>
+  .forja-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: 40px;
+    background: #090a0d;
+    border-bottom: 1px solid #1e293b;
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 14px 6px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .forja-back {
+    color: #cbd5e1 !important;
+    text-decoration: none !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .forja-back:hover {
+    color: #f97316 !important;
+  }
+  .forja-cta-top {
+    background: #f97316;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .forja-cta-top:hover {
+    background: #ea580c;
+  }
+  .topbar {
+    top: 40px !important;
+  }
+  .app-shell {
+    min-height: calc(100dvh - 102px) !important;
+  }
+  @media (min-width: 820px) {
+    .panel-izquierdo {
+      height: calc(100dvh - 102px) !important;
+      top: 102px !important;
+    }
+  }
+</style>
+
+<div class="forja-topbar">
+  <a href="../index.html" class="forja-back">← Volver a Forja DTR</a>
+  <a
+    href="https://wa.me/522711700530?text=Hola%20Forja%20DTR,%20prob%C3%A9%20la%20demo%20de%20Repertorio%20Pro%20y%20quiero%20cotizar%20un%20sistema%20as%C3%AD."
+    target="_blank"
+    rel="noopener"
+    class="forja-cta-top"
+  >
+    Cotizar sistema así →
+  </a>
+</div>
 
   <header class="topbar">
     <div class="brand">
