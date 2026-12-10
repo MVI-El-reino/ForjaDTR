@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Pulso RRHH · Control de Asistencia por WhatsApp | Demo Forja DTR</title>
+  <style>
+    :root {
+      --navy-950: #090e1a;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --forja-orange: #f97316;
+      --wa-header: #075e54;
+      --wa-teal: #128c7e;
+      --wa-green: #25d366;
+      --wa-bubble-out: #dcf8c6;
+      --wa-bg: #efeae2;
+      --cream-bg: #f7f4ee;
+      --card-bg: #ffffff;
+      --ink-900: #111827;
+      --ink-600: #4b5563;
+      --border-soft: #e5e0d5;
+      --green-600: #15803d;
+      --amber-600: #d97706;
+      --red-600: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--cream-bg);
+      color: var(--ink-900);
+      padding-bottom: 28px;
+    }
+
+    /* =========================================
+       1. TOPBAR FORJA DTR & ENCABEZADO COMPACTO
+       ========================================= */
+    .forja-topbar {
+      background: #070a12;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .forja-back {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .forja-cta-top {
+      background: var(--forja-orange);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .hero-rrhh {
+      background: linear-gradient(160deg, var(--navy-950) 0%, #131d33 100%);
+      color: #ffffff;
+      padding: 12px 14px 14px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(37, 211, 102, 0.14);
+      border: 1.5px solid var(--wa-green);
+      color: var(--wa-green);
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .pill-live {
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      color: #4ade80;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    /* =========================================
+       2. SELECTOR STICKY DE 2 VISTAS PRINCIPALES
+       ========================================= */
+    .vistas-nav {
+      position: sticky;
+      top: 43px;
+      z-index: 40;
+      background: var(--cream-bg);
+      padding: 10px 12px 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .vistas-switch {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e7e2d8;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .vista-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-600);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 9px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .vista-tab.activa {
+      background: var(--navy-900);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    }
+
+    .badge-notif {
+      background: var(--forja-orange);
+      color: #ffffff;
+      font-size: 0.65rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .contenedor-principal {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .vista-panel {
+      display: none;
+    }
+
+    .vista-panel.activa {
+      display: block;
+    }
+
+    /* =========================================
+       3. VISTA 1: CHECADOR WHATSAPP + VALIDACIÓN
+       ========================================= */
+    .control-bar-sim {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sim-field label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-600);
+      margin-bottom: 4px;
+    }
+
+    .sim-select {
+      width: 100%;
+      height: 36px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--ink-900);
+    }
+
+    /* Teléfono / Chat WhatsApp */
+    .wa-phone-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #1e293b;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+      background: var(--wa-bg);
+    }
+
+    .wa-top {
+      background: var(--wa-header);
+      color: #ffffff;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wa-contact {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .wa-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--wa-teal);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    .wa-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .wa-verified {
+      background: #38bdf8;
+      color: #082f49;
+      font-size: 0.6rem;
+      font-weight: 900;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .wa-status {
+      font-size: 0.68rem;
+      color: #a7f3d0;
+    }
+
+    .gps-chip {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .wa-chat-body {
+      padding: 12px;
+      max-height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    .msg-bot,
+    .msg-user {
+      max-width: 86%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      position: relative;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: #ffffff;
+      border-top-left-radius: 3px;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--wa-bubble-out);
+      border-top-right-radius: 3px;
+    }
+
+    .msg-time {
+      display: block;
+      text-align: right;
+      font-size: 0.62rem;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .ticket-wa {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--green-600);
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-top: 4px;
+    }
+
+    .ticket-wa.retardo {
+      border-left-color: var(--amber-600);
+    }
+
+    .ticket-wa.permiso {
+      border-left-color: #2563eb;
+    }
+
+    .ticket-hora {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--ink-900);
+      margin: 2px 0;
+    }
+
+    .ticket-meta {
+      font-size: 0.68rem;
+      color: var(--ink-600);
+    }
+
+    /* Botones interactivos del bot */
+    .wa-actions {
+      background: #f0f2f5;
+      border-top: 1px solid #d1d7db;
+      padding: 10px;
+    }
+
+    .wa-actions-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .wa-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .wa-action-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--wa-header);
+      font-size: 0.77rem;
+      font-weight: 800;
+      padding: 9px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .wa-action-btn:active {
+      transform: scale(0.98);
+      background: #ecfdf5;
+    }
+
+    .banner-sync {
+      margin-top: 10px;
+      background: var(--navy-900);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+    }
+
+    .btn-ir-panel {
+      background: var(--forja-orange);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* =========================================
+       4. VISTA 2: PANEL EJECUTIVO RRHH & PRE-NÓMINA
+       ========================================= */
+    .kpis-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .kpis-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kpi-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--ink-600);
+      text-transform: uppercase;
+    }
+
+    .kpi-val {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin: 2px 0;
+      color: var(--ink-900);
+    }
+
+    .kpi-sub {
+      font-size: 0.7rem;
+      color: var(--ink-600);
+    }
+
+    /* Bloque presencia por departamento */
+    .card-bloque {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .bloque-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .bloque-title {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .dept-row {
+      display: grid;
+      grid-template-columns: 115px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .dept-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--green-600);
+      transition: width 0.3s ease;
+    }
+
+    /* Sub-tabs internos del panel RRHH */
+    .subtabs-rrhh {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 10px;
+    }
+
+    .subtab-btn {
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--ink-900);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .subtab-btn.activa {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    .feed-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #faf9f6;
+    }
+
+    .status-pill {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .st-ok { background: #dcfce7; color: #166534; }
+    .st-ret { background: #fef3c7; color: #92400e; }
+    .st-aus { background: #fee2e2; color: #991b1b; }
+    .st-per { background: #dbeafe; color: #1e40af; }
+
+    .btn-mini {
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .btn-mini.aprobar {
+      background: var(--green-600);
+      color: #ffffff;
+      border-color: var(--green-600);
+    }
+
+    .export-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-export {
+      min-height: 40px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--navy-900);
+      color: #ffffff;
+    }
+
+    .btn-export.sec {
+      background: #ffffff;
+      color: var(--navy-900);
+      border: 1.5px solid var(--navy-900);
+    }
+
+    /* Bottom Sheet Expediente */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 14, 26, 0.65);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .backdrop.abierto {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-exp {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 600px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px 20px 0 0;
+      padding: 16px;
+      z-index: 70;
+      transform: translateY(105%);
+      transition: transform 0.24s ease;
+    }
+
+    .sheet-exp.abierto {
+      transform: translateY(0);
+    }
+
+    @media print {
+      .forja-topbar, .hero-rrhh, .vistas-nav, #vista-whatsapp, .subtabs-rrhh, .export-row, .btn-mini {
+        display: none !important;
+      }
+      #vista-panel {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar Forja DTR -->
+  <header class="forja-topbar">
+    <a href="index.html" class="forja-back">← Volver a Forja DTR</a>
+    <a href="https://wa.me/522711700530?text=Hola%20Forja%20DTR,%20vi%20el%20demo%20de%20RRHH%20por%20WhatsApp%20y%20quiero%20cotizar%20un%20sistema%20as%C3%AD." target="_blank" rel="noopener" class="forja-cta-top">
+      Cotizar sistema RRHH →
+    </a>
+  </header>
+
+  <!-- Encabezado compacto -->
+  <section class="hero-rrhh">
+    <div class="brand-row">
+      <div class="brand-id">
+        <div class="brand-icon">WA</div>
+        <div>
+          <div class="brand-name">PULSO RRHH</div>
+          <div class="brand-sub">Asistencia WhatsApp &amp; Pre-Nómina</div>
+        </div>
+      </div>
+      <span class="pill-live">● SIN APPS EXTRA</span>
+    </div>
+    <p class="hero-desc">
+      Tus colaboradores fichan entrada, comida, salida e incidencias directo desde WhatsApp con validación GPS, y RRHH controla asistencia y pre-nómina en tiempo real.
+    </p>
+  </section>
+
+  <!-- Selector Sticky de las 2 Vistas -->
+  <nav class="vistas-nav" aria-label="Selector de vistas">
+    <div class="vistas-switch">
+      <button type="button" class="vista-tab activa" data-vista="vista-whatsapp">
+        📱 1. Checador WhatsApp
+      </button>
+      <button type="button" class="vista-tab" data-vista="vista-panel">
+        📊 2. Panel RRHH <span class="badge-notif" id="badge-pendientes">1</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="contenedor-principal">
+
+    <!-- =========================================
+         VISTA 1: SIMULADOR CHECADOR WHATSAPP
+         ========================================= -->
+    <section class="vista-panel activa" id="vista-whatsapp">
+      <div class="control-bar-sim">
+        <div class="sim-field">
+          <label for="sel-empleado">Colaborador de prueba</label>
+          <select class="sim-select" id="sel-empleado"></select>
+        </div>
+        <div class="sim-field">
+          <label for="sel-horario">Simular hora de fichaje</label>
+          <select class="sim-select" id="sel-horario">
+            <option value="08:28|puntual">08:28 AM (A tiempo)</option>
+            <option value="08:47|retardo">08:47 AM (Retardo +17m)</option>
+            <option value="14:05|comida">02:05 PM (Hora comida)</option>
+            <option value="18:02|salida">06:02 PM (Salida turno)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="wa-phone-card">
+        <div class="wa-top">
+          <div class="wa-contact">
+            <div class="wa-avatar">PR</div>
+            <div>
+              <div class="wa-name">Pulso RRHH <span class="wa-verified">✓</span></div>
+              <div class="wa-status">en línea · Bot Oficial Empresa</div>
+            </div>
+          </div>
+          <span class="gps-chip">📍 GPS Sucursal OK</span>
+        </div>
+
+        <div class="wa-chat-body" id="wa-chat-mensajes">
+          <div class="msg-bot">
+            ¡Hola! Soy el asistente de <strong>Pulso RRHH</strong>. Selecciona una acción rápida abajo para registrar tu jornada o enviar una incidencia.
+            <span class="msg-time">08:00</span>
+          </div>
+        </div>
+
+        <div class="wa-actions">
+          <span class="wa-actions-label">Toca para probar como colaborador:</span>
+          <div class="wa-btn-grid">
+            <button type="button" class="wa-action-btn" data-accion="entrada">✅ Fichar Entrada</button>
+            <button type="button" class="wa-action-btn" data-accion="comida">🍽️ Salir a Comer</button>
+            <button type="button" class="wa-action-btn" data-accion="salida">🏁 Fichar Salida</button>
+            <button type="button" class="wa-action-btn" data-accion="permiso">📝 Pedir Permiso</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner-sync">
+        <span id="texto-ultimo-sync">⚡ Cada fichaje actualiza automáticamente el Panel RRHH.</span>
+        <button type="button" class="btn-ir-panel" id="btn-saltar-panel">Ver en Panel →</button>
+      </div>
+    </section>
+
+    <!-- =========================================
+         VISTA 2: PANEL EJECUTIVO RRHH & PRE-NÓMINA
+         ========================================= -->
+    <section class="vista-panel" id="vista-panel">
+      <!-- KPIs Compactos -->
+      <div class="kpis-4">
+        <div class="kpi-card">
+          <div class="kpi-label">Asistencia Hoy</div>
+          <div class="kpi-val" style="color:var(--green-600);" id="kpi-presentes">5/6</div>
+          <div class="kpi-sub" id="kpi-porcentaje">83% plantilla activa</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">A Tiempo</div>
+          <div class="kpi-val" id="kpi-atiempo">4</div>
+          <div class="kpi-sub">Tolerancia 08:30 AM</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Retardos</div>
+          <div class="kpi-val" style="color:var(--amber-600);" id="kpi-retardos">1</div>
+          <div class="kpi-sub">Alerta automática</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ausencias</div>
+          <div class="kpi-val" style="color:var(--red-600);" id="kpi-ausentes">1</div>
+          <div class="kpi-sub">Sin registro aún</div>
+        </div>
+      </div>
+
+      <!-- Barras por departamento -->
+      <div class="card-bloque">
+        <div class="bloque-head">
+          <h2 class="bloque-title">Asistencia por Departamento</h2>
+          <span style="font-size:0.72rem; color:var(--ink-600); font-weight:700;">Tiempo real</span>
+        </div>
+        <div id="dept-bars"></div>
+      </div>
+
+      <!-- Sub-navegación de módulos operativos -->
+      <div class="subtabs-rrhh" id="subtabs-rrhh">
+        <button type="button" class="subtab-btn activa" data-sub="bitacora">🕒 Bitácora en Vivo</button>
+        <button type="button" class="subtab-btn" data-sub="incidencias">📋 Incidencias y Vacaciones</button>
+        <button type="button" class="subtab-btn" data-sub="prenomina">💼 Directorio y Pre-Nómina</button>
+      </div>
+
+      <!-- Módulo A: Bitácora -->
+      <div class="card-bloque" id="mod-bitacora">
+        <div class="bloque-head">
+          <h3 class="bloque-title">Actividad Reciente (WhatsApp &amp; GPS)</h3>
+          <select id="filtro-dept" class="sim-select" style="width:auto; height:30px; font-size:0.72rem;">
+            <option value="Todos">Todos</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Ventas">Ventas</option>
+            <option value="Operaciones">Operaciones</option>
+            <option value="Atención">Atención</option>
+          </select>
+        </div>
+        <div id="lista-bitacora"></div>
+      </div>
+
+      <!-- Módulo B: Incidencias -->
+      <div class="card-bloque" id="mod-incidencias" style="display:none;">
+        <div class="bloque-head">
+          <h3 class="bloque-title">Solicitudes desde WhatsApp</h3>
+          <span style="font-size:0.72rem; color:var(--ink-600);">Aprobación 1 toque</span>
+        </div>
+        <div id="lista-incidencias"></div>
+      </div>
+
+      <!-- Módulo C: Directorio y Pre-nómina -->
+      <div class="card-bloque" id="mod-prenomina" style="display:none;">
+        <div class="bloque-head">
+          <h3 class="bloque-title">Corte Semanal · Pre-Nómina</h3>
+          <span style="font-size:0.72rem; color:var(--green-600); font-weight:800;">Listo para dispersión</span>
+        </div>
+        <div id="lista-empleados"></div>
+        <div class="export-row">
+          <button type="button" class="btn-export sec" id="btn-csv">📥 Descargar CSV</button>
+          <button type="button" class="btn-export" id="btn-pdf-rrhh">🖨️ Reporte PDF</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Sheet Expediente -->
+  <div class="backdrop" id="backdrop-exp"></div>
+  <aside class="sheet-exp" id="sheet-exp">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong style="font-size:0.96rem;" id="exp-nombre">Expediente</strong>
+      <button type="button" class="btn-mini" id="cerrar-exp">✕</button>
+    </div>
+    <div id="exp-contenido" style="font-size:0.82rem; line-height:1.5; color:var(--ink-600);"></div>
+  </aside>
+
+  <script>
+    const EMPLEADOS = [
+      { id: "EMP-01", nombre: "Andrea Ruiz", puesto: "Diseño & Contenido", dept: "Marketing", turno: "08:30 - 17:30", estado: "puntual", hora: "08:26", horasSem: 42, retardos: 0, vacaciones: 10, gps: "Matriz · 12m" },
+      { id: "EMP-02", nombre: "Carlos Méndez", puesto: "Supervisor Ruta", dept: "Operaciones", turno: "08:30 - 17:30", estado: "puntual", hora: "08:28", horasSem: 44, retardos: 0, vacaciones: 8, gps: "Bodega Norte · 9m" },
+      { id: "EMP-03", nombre: "Mariana López", puesto: "Ejecutiva B2B", dept: "Ventas", turno: "08:30 - 17:30", estado: "retardo", hora: "08:44", horasSem: 41.5, retardos: 1, vacaciones: 12, gps: "Matriz · 15m" },
+      { id: "EMP-04", nombre: "Sofía Navarro", puesto: "Soporte Clientes", dept: "Atención", turno: "08:30 - 17:30", estado: "puntual", hora: "08:21", horasSem: 43, retardos: 0, vacaciones: 6, gps: "Matriz · 8m" },
+      { id: "EMP-05", nombre: "Diego Herrera", puesto: "Almacén", dept: "Operaciones", turno: "08:30 - 17:30", estado: "puntual", hora: "08:29", horasSem: 42, retardos: 0, vacaciones: 9, gps: "Bodega Norte · 14m" },
+      { id: "EMP-06", nombre: "Jorge Ramírez", puesto: "Ejecutivo Cuenta", dept: "Ventas", turno: "08:30 - 17:30", estado: "ausente", hora: "--:--", horasSem: 34, retardos: 2, vacaciones: 7, gps: "Sin registro" }
+    ];
+
+    let bitacora = [
+      { nombre: "Diego Herrera", dept: "Operaciones", detalle: "Entrada registrada · GPS Verificado", hora: "08:29", tipo: "ok" },
+      { nombre: "Carlos Méndez", dept: "Operaciones", detalle: "Entrada registrada · GPS Verificado", hora: "08:28", tipo: "ok" },
+      { nombre: "Andrea Ruiz", dept: "Marketing", detalle: "Entrada registrada · GPS Verificado", hora: "08:26", tipo: "ok" },
+      { nombre: "Mariana López", dept: "Ventas", detalle: "Retardo (+14 min) · GPS Verificado", hora: "08:44", tipo: "ret" },
+      { nombre: "Jorge Ramírez", dept: "Ventas", detalle: "Sin fichaje registrado", hora: "Pendiente", tipo: "aus" }
+    ];
+
+    let incidencias = [
+      { id: 101, nombre: "Mariana López", dept: "Ventas", tipo: "Justificante Médico", fecha: "Hoy · 08:45", estado: "Pendiente" }
+    ];
+
+    function cambiarVista(idVista) {
+      document.querySelectorAll(".vista-tab").forEach((t) => {
+        t.classList.toggle("activa", t.dataset.vista === idVista);
+      });
+      document.querySelectorAll(".vista-panel").forEach((p) => {
+        p.classList.toggle("activa", p.id === idVista);
+      });
+    }
+
+    function renderSelectEmpleados() {
+      const sel = document.getElementById("sel-empleado");
+      sel.innerHTML = EMPLEADOS.map((e) =>
+        `<option value="${e.id}">${e.nombre} (${e.dept})</option>`
+      ).join("");
+      // Preseleccionar a Jorge Ramírez para que al probar fichar entrada suba la asistencia
+      sel.value = "EMP-06";
+    }
+
+    function actualizarPanelRRHH() {
+      const total = EMPLEADOS.length;
+      const presentes = EMPLEADOS.filter((e) => e.estado === "puntual" || e.estado === "retardo").length;
+      const aTiempo = EMPLEADOS.filter((e) => e.estado === "puntual").length;
+      const retardos = EMPLEADOS.filter((e) => e.estado === "retardo").length;
+      const ausentes = EMPLEADOS.filter((e) => e.estado === "ausente").length;
+      const pct = Math.round((presentes / total) * 100);
+
+      document.getElementById("kpi-presentes").textContent = `${presentes}/${total}`;
+      document.getElementById("kpi-porcentaje").textContent = `${pct}% plantilla activa`;
+      document.getElementById("kpi-atiempo").textContent = aTiempo;
+      document.getElementById("kpi-retardos").textContent = retardos;
+      document.getElementById("kpi-ausentes").textContent = ausentes;
+
+      const pendientes = incidencias.filter((i) => i.estado === "Pendiente").length;
+      document.getElementById("badge-pendientes").textContent = pendientes;
+
+      // Barras por departamento
+      const depts = ["Marketing", "Ventas", "Operaciones", "Atención"];
+      document.getElementById("dept-bars").innerHTML = depts.map((d) => {
+        const delDept = EMPLEADOS.filter((e) => e.dept === d);
+        const presDept = delDept.filter((e) => e.estado !== "ausente").length;
+        const p = delDept.length ? Math.round((presDept / delDept.length) * 100) : 0;
+        const color = p === 100 ? "#15803d" : p >= 50 ? "#d97706" : "#dc2626";
+        return `
+          <div class="dept-row">
+            <span>${d}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${p}%; background:${color};"></div></div>
+            <span style="text-align:right;">${p}%</span>
+          </div>
+        `;
+      }).join("");
+
+      // Bitácora
+      const filtro = document.getElementById("filtro-dept").value;
+      const filtrada = filtro === "Todos" ? bitacora : bitacora.filter((b) => b.dept === filtro);
+      document.getElementById("lista-bitacora").innerHTML = filtrada.map((b) => {
+        const cls = b.tipo === "ok" ? "st-ok" : b.tipo === "ret" ? "st-ret" : b.tipo === "per" ? "st-per" : "st-aus";
+        const lbl = b.tipo === "ok" ? "A tiempo" : b.tipo === "ret" ? "Retardo" : b.tipo === "per" ? "Incidencia" : "Ausencia";
+        return `
+          <div class="feed-item">
+            <div>
+              <strong style="font-size:0.82rem;">${b.nombre}</strong>
+              <div style="font-size:0.72rem; color:var(--ink-600);">${b.dept} · ${b.detalle}</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="status-pill ${cls}">${lbl}</span>
+              <div style="font-size:0.7rem; font-weight:800; margin-top:3px;">${b.hora}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Incidencias
+      document.getElementById("lista-incidencias").innerHTML = incidencias.map((inc) => `
+        <div class="feed-item">
+          <div>
+            <strong style="font-size:0.82rem;">${inc.nombre} · ${inc.tipo}</strong>
+            <div style="font-size:0.72rem; color:var(--ink-600);">${inc.dept} · ${inc.fecha}</div>
+          </div>
+          <div>
+            ${inc.estado === "Pendiente"
+              ? `<button type="button" class="btn-mini aprobar" data-aprobar="${inc.id}">Aprobar ✓</button>`
+              : `<span class="status-pill st-ok">${inc.estado}</span>`
+            }
+          </div>
+        </div>
+      `).join("");
+
+      // Directorio y Pre-nómina
+      document.getElementById("lista-empleados").innerHTML = EMPLEADOS.map((e) => `
+        <div class="feed-item">
+          <div>
+            <strong style="font-size:0.82rem;">${e.nombre}</strong>
+            <div style="font-size:0.72rem; color:var(--ink-600);">${e.dept} · ${e.horasSem} hrs · ${e.retardos} ret.</div>
+          </div>
+          <button type="button" class="btn-mini" data-exp="${e.id}">Expediente</button>
+        </div>
+      `).join("");
+    }
+
+    function registrarAccionWhatsApp(accion) {
+      const empId = document.getElementById("sel-empleado").value;
+      const emp = EMPLEADOS.find((e) => e.id === empId);
+      const [horaSim, tipoSim] = document.getElementById("sel-horario").value.split("|");
+      const chat = document.getElementById("wa-chat-mensajes");
+      const token = "TK-" + Math.floor(1000 + Math.random() * 9000);
+
+      const textosUsuario = {
+        entrada: "Fichar entrada",
+        comida: "Registrar salida a comer",
+        salida: "Fichar salida de turno",
+        permiso: "Solicitar permiso / vacaciones"
+      };
+
+      // Burbuja del empleado
+      chat.innerHTML += `
+        <div class="msg-user">
+          ${textosUsuario[accion]}
+          <span class="msg-time">${horaSim} ✓✓</span>
+        </div>
+      `;
+
+      // Lógica y respuesta del bot
+      if (accion === "entrada") {
+        const esRetardo = tipoSim === "retardo";
+        emp.estado = esRetardo ? "retardo" : "puntual";
+        emp.hora = horaSim;
+        if (esRetardo) emp.retardos += 1;
+
+        bitacora.unshift({
+          nombre: emp.nombre,
+          dept: emp.dept,
+          detalle: `${esRetardo ? "Retardo registrado" : "Entrada puntual"} · Token ${token}`,
+          hora: horaSim,
+          tipo: esRetardo ? "ret" : "ok"
+        });
+
+        chat.innerHTML += `
+          <div class="msg-bot">
+            <div class="ticket-wa ${esRetardo ? "retardo" : ""}">
+              <div style="font-size:0.72rem; font-weight:800; color:${esRetardo ? "#b45309" : "#15803d"};">
+                ${esRetardo ? "⚠️ Entrada con retardo" : "✅ Entrada registrada"}
+              </div>
+              <div class="ticket-hora">${horaSim} hrs</div>
+              <div class="ticket-meta">${emp.nombre} · ${emp.dept}<br>📍 GPS Verificado · Folio ${token}</div>
+            </div>
+            <span class="msg-time">${horaSim}</span>
+          </div>
+        `;
+      } else if (accion === "comida" || accion === "salida") {
+        const etiqueta = accion === "comida" ? "Salida a comida" : "Salida de jornada";
+        bitacora.unshift({
+          nombre: emp.nombre,
+          dept: emp.dept,
+          detalle: `${etiqueta} · Token ${token}`,
+          hora: horaSim,
+          tipo: "ok"
+        });
+
+        chat.innerHTML += `
+          <div class="msg-bot">
+            <div class="ticket-wa">
+              <div style="font-size:0.72rem; font-weight:800; color:#15803d;">✅ ${etiqueta}</div>
+              <div class="ticket-hora">${horaSim} hrs</div>
+              <div class="ticket-meta">${emp.nombre} · Folio ${token}</div>
+            </div>
+            <span class="msg-time">${horaSim}</span>
+          </div>
+        `;
+      } else if (accion === "permiso") {
+        incidencias.unshift({
+          id: Date.now(),
+          nombre: emp.nombre,
+          dept: emp.dept,
+          tipo: "Permiso Personal / Vacaciones",
+          fecha: `Hoy · ${horaSim}`,
+          estado: "Pendiente"
+        });
+
+        bitacora.unshift({
+          nombre: emp.nombre,
+          dept: emp.dept,
+          detalle: "Solicitud enviada a aprobación RRHH",
+          hora: horaSim,
+          tipo: "per"
+        });
+
+        chat.innerHTML += `
+          <div class="msg-bot">
+            <div class="ticket-wa permiso">
+              <div style="font-size:0.72rem; font-weight:800; color:#1d4ed8;">📋 Solicitud enviada a RRHH</div>
+              <div class="ticket-meta">Folio ${token} · Tu supervisor recibió notificación para aprobarla en el Panel RRHH.</div>
+            </div>
+            <span class="msg-time">${horaSim}</span>
+          </div>
+        `;
+      }
+
+      chat.scrollTop = chat.scrollHeight;
+      document.getElementById("texto-ultimo-sync").textContent =
+        `⚡ Sincronizado (${emp.nombre} · ${horaSim}) en el Panel RRHH.`;
+      actualizarPanelRRHH();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSelectEmpleados();
+      actualizarPanelRRHH();
+
+      // Cambio entre Vista 1 y Vista 2
+      document.querySelectorAll(".vista-tab").forEach((btn) => {
+        btn.addEventListener("click", () => cambiarVista(btn.dataset.vista));
+      });
+
+      document.getElementById("btn-saltar-panel").addEventListener("click", () => {
+        cambiarVista("vista-panel");
+      });
+
+      // Acciones WhatsApp
+      document.querySelectorAll("[data-accion]").forEach((btn) => {
+        btn.addEventListener("click", () => registrarAccionWhatsApp(btn.dataset.accion));
+      });
+
+      // Subtabs del Panel RRHH
+      document.getElementById("subtabs-rrhh").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-sub]");
+        if (!btn) return;
+        document.querySelectorAll(".subtab-btn").forEach((b) => b.classList.remove("activa"));
+        btn.classList.add("activa");
+        const target = btn.dataset.sub;
+        document.getElementById("mod-bitacora").style.display = target === "bitacora" ? "block" : "none";
+        document.getElementById("mod-incidencias").style.display = target === "incidencias" ? "block" : "none";
+        document.getElementById("mod-prenomina").style.display = target === "prenomina" ? "block" : "none";
+      });
+
+      document.getElementById("filtro-dept").addEventListener("change", actualizarPanelRRHH);
+
+      // Aprobar incidencia
+      document.getElementById("lista-incidencias").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-aprobar]");
+        if (!btn) return;
+        const inc = incidencias.find((i) => i.id === Number(btn.dataset.aprobar));
+        if (inc) inc.estado = "Aprobada ✓";
+        actualizarPanelRRHH();
+      });
+
+      // Expediente Bottom Sheet
+      document.getElementById("lista-empleados").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-exp]");
+        if (!btn) return;
+        const emp = EMPLEADOS.find((x) => x.id === btn.dataset.exp);
+        if (!emp) return;
+        document.getElementById("exp-nombre").textContent = `${emp.nombre} (${emp.id})`;
+        document.getElementById("exp-contenido").innerHTML = `
+          <p><strong>Puesto:</strong> ${emp.puesto} · ${emp.dept}<br>
+          <strong>Horario asignado:</strong> ${emp.turno}<br>
+          <strong>Última ubicación GPS:</strong> ${emp.gps}<br>
+          <strong>Horas acumuladas semana:</strong> ${emp.horasSem} hrs<br>
+          <strong>Retardos del periodo:</strong> ${emp.retardos}<br>
+          <strong>Saldo de vacaciones:</strong> ${emp.vacaciones} días disponibles</p>
+        `;
+        document.getElementById("backdrop-exp").classList.add("abierto");
+        document.getElementById("sheet-exp").classList.add("abierto");
+      });
+
+      const cerrarExp = () => {
+        document.getElementById("backdrop-exp").classList.remove("abierto");
+        document.getElementById("sheet-exp").classList.remove("abierto");
+      };
+      document.getElementById("backdrop-exp").addEventListener("click", cerrarExp);
+      document.getElementById("cerrar-exp").addEventListener("click", cerrarExp);
+
+      // Exportar Pre-Nómina CSV
+      document.getElementById("btn-csv").addEventListener("click", () => {
+        const filas = [
+          ["ID", "Colaborador", "Departamento", "Estado Hoy", "Hora Entrada", "Horas Semana", "Retardos", "Dias Vacaciones"],
+          ...EMPLEADOS.map((e) => [e.id, e.nombre, e.dept, e.estado, e.hora, e.horasSem, e.retardos, e.vacaciones])
+        ];
+        const csv = filas.map((f) => f.join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "prenomina_pulso_rrhh.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Reporte PDF
+      document.getElementById("btn-pdf-rrhh").addEventListener("click", () => window.print());
+    });
+  </script>
+</body>
+</html>
